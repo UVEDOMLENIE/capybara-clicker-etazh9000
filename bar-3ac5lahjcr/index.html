@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Драка в баре · 3D</title>
+<style>
+:root{--bg:#e6e1d7;--card:rgba(239,235,227,.92);--ink:#4b4740;--mute:#8b867b;--line:#d5cfc3;--a:#4f8f80;--g:#c07a6e;--hr:#c0695c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.4 "Segoe UI",system-ui,sans-serif}
+#c{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none}
+.top{position:fixed;left:12px;right:12px;top:12px;display:flex;gap:10px;align-items:flex-start;pointer-events:none}
+.cap{background:var(--card);border-radius:14px;padding:10px 14px;max-width:560px;pointer-events:auto}
+.cap b{display:block;font-size:19px;font-weight:600}
+.cap span{color:var(--mute);font-size:14px}
+.pulse{margin-left:auto;background:var(--card);border-radius:14px;padding:10px 14px;width:190px;pointer-events:auto}
+.pulse small{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.pbar{height:8px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}
+.pbar i{display:block;height:100%;width:40%;background:var(--hr)}
+.leg{display:flex;gap:12px;margin-top:8px;font-size:13px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.bot{position:fixed;left:12px;right:12px;bottom:12px;background:var(--card);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--mute)}
+button.on{background:var(--ink);color:#fbf8f2;border-color:var(--ink)}
+#play{min-width:96px;font-weight:600}
+input[type=range]{flex:1;min-width:120px;accent-color:var(--ink)}
+.t{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px;min-width:52px;text-align:right}
+.sep{width:1px;height:22px;background:var(--line);margin:0 2px}
+.lab{font-size:13px;color:var(--mute)}
+@media (max-width:640px){.pulse{display:none}.cap{padding:8px 12px}.cap b{font-size:16px}.cap span{font-size:13px}
+.bot{left:8px;right:8px;bottom:8px;padding:8px;gap:6px}
+#steps,.opts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#steps::-webkit-scrollbar,.opts::-webkit-scrollbar{display:none}
+#steps button,.opts button{flex:0 0 auto}
+.lab,.sep{display:none}button{padding:9px 12px;font-size:14px;min-height:40px}#play{min-width:104px;font-size:16px}
+.hint{display:block}}
+.hint{display:none;position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:rgba(75,71,64,.78);color:#fbf8f2;border-radius:12px;padding:8px 14px;font-size:14px;pointer-events:none;transition:opacity .6s}
+.hint.off{opacity:0}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hint" id="hint">Крути сцену пальцем, щипок — приблизить</div>
+<div class="top">
+  <div class="cap"><b id="cap">Расстановка</b><span id="sub"></span></div>
+  <div class="pulse"><small>пульс А</small><div class="pbar"><i id="hr"></i></div>
+    <div class="leg"><span><i style="background:var(--a)"></i>А</span><span><i style="background:var(--g)"></i>1 и 2</span></div></div>
+</div>
+<div class="bot">
+  <div class="row">
+    <button id="play">Играть</button>
+    <input id="tl" type="range" min="0" max="1400" value="0" step="1">
+    <span class="t" id="tt">0.0 с</span>
+  </div>
+  <div class="row" id="steps"></div>
+  <div class="row opts">
+    <span class="lab">скорость</span><button data-sp="1" class="on">1×</button><button data-sp="0.5">0.5×</button><button data-sp="0.25">0.25×</button>
+    <span class="sep"></span>
+    <span class="lab">камера</span><button data-cam="side" class="on">сбоку</button><button data-cam="front">спереди</button><button data-cam="top">сверху</button><button data-cam="back">из-за А</button>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+"use strict";
+var D2R=Math.PI/180, T_END=14;
+
+/* ---------- сцена ---------- */
+var canvas=document.getElementById("c");
+var R=new THREE.WebGLRenderer({canvas:canvas,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+var S=new THREE.Scene();S.background=new THREE.Color(0xe6e1d7);S.fog=new THREE.Fog(0xe6e1d7,9,18);
+var cam=new THREE.PerspectiveCamera(42,1,0.05,60);
+var ctl=new THREE.OrbitControls(cam,canvas);ctl.enableDamping=true;ctl.target.set(0,0.7,-0.1);ctl.maxPolarAngle=Math.PI*0.49;
+S.add(new THREE.HemisphereLight(0xfffaf0,0xb8ad9a,0.75));
+var sun=new THREE.DirectionalLight(0xffffff,0.75);sun.position.set(3,6,4);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);var sc=sun.shadow.camera;sc.left=-4;sc.right=4;sc.top=4;sc.bottom=-4;S.add(sun);
+function mat(c){return new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0});}
+var floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),mat(0xdcd5c8));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;S.add(floor);
+var grid=new THREE.GridHelper(12,24,0xc9c1b2,0xd2cbbd);grid.position.y=0.002;S.add(grid);
+function box(w,h,d,c,x,y,z){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;S.add(m);return m;}
+box(4.4,1.05,0.6,0xb59b7a,0,0.525,-1.75);           // стойка
+box(4.6,0.06,0.75,0x9c8263,0,1.08,-1.72);           // столешница
+[-1.4,1.3].forEach(function(x){box(0.06,0.72,0.06,0x8b867b,x,0.36,-1.2);box(0.36,0.05,0.36,0x8b867b,x,0.74,-1.2);});
+
+/* ---------- манекен ---------- */
+function limb(parent,len,r,m){
+  var g=new THREE.Group();parent.add(g);
+  var cy=new THREE.Mesh(new THREE.CylinderGeometry(r*0.85,r,len,14),m);cy.position.y=-len/2;cy.castShadow=true;g.add(cy);
+  var sp=new THREE.Mesh(new THREE.SphereGeometry(r*1.08,14,10),m);sp.castShadow=true;g.add(sp);
+  return g;
+}
+function makeMan(color){
+  var m=mat(color),J={};
+  var root=new THREE.Group();root.rotation.order="YXZ";S.add(root);J.root=root;
+  var pel=new THREE.Mesh(new THREE.BoxGeometry(0.32,0.15,0.19),m);pel.castShadow=true;root.add(pel);
+  J.spine=new THREE.Group();J.spine.position.y=0.06;root.add(J.spine);
+  var sp=new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.13,0.26,14),m);sp.position.y=0.13;sp.castShadow=true;J.spine.add(sp);
+  J.chest=new THREE.Group();J.chest.position.y=0.25;J.spine.add(J.chest);
+  var ch=new THREE.Mesh(new THREE.BoxGeometry(0.4,0.3,0.21),m);ch.position.y=0.15;ch.castShadow=true;J.chest.add(ch);
+  J.neck=new THREE.Group();J.neck.position.y=0.32;J.chest.add(J.neck);
+  var hd=new THREE.Mesh(new THREE.SphereGeometry(0.115,18,14),m);hd.position.y=0.15;hd.castShadow=true;J.neck.add(hd);
+  var nose=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.03,0.05),mat(0x4b4740));nose.position.set(0,0.15,0.11);J.neck.add(nose); // куда смотрит
+  [["l",1],["r",-1]].forEach(function(s){
+    var k=s[0],sx=s[1];
+    J[k+"Sh"]=new THREE.Group();J[k+"Sh"].position.set(0.23*sx,0.27,0);J.chest.add(J[k+"Sh"]);
+    var ua=limb(J[k+"Sh"],0.29,0.052,m);
+    J[k+"El"]=new THREE.Group();J[k+"El"].position.y=-0.29;ua.add(J[k+"El"]);
+    var fa=limb(J[k+"El"],0.27,0.045,m);
+    var fist=new THREE.Mesh(new THREE.SphereGeometry(0.055,12,10),m);fist.position.y=-0.29;fist.castShadow=true;fa.add(fist);
+    J[k+"Hip"]=new THREE.Group();J[k+"Hip"].position.set(0.1*sx,-0.05,0);root.add(J[k+"Hip"]);
+    var th=limb(J[k+"Hip"],0.44,0.075,m);
+    J[k+"Knee"]=new THREE.Group();J[k+"Knee"].position.y=-0.44;th.add(J[k+"Knee"]);
+    var sh=limb(J[k+"Knee"],0.42,0.058,m);
+    J[k+"Ank"]=new THREE.Group();J[k+"Ank"].position.y=-0.42;sh.add(J[k+"Ank"]);
+    var ft=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.06,0.24),m);ft.position.set(0,-0.03,0.06);ft.castShadow=true;J[k+"Ank"].add(ft);
+  });
+  return J;
+}
+var JOINTS=["spine","chest","neck","lSh","lEl","rSh","rEl","lHip","lKnee","rHip","rKnee"];
+
+/* ---------- позы: углы в градусах [x,y,z], корень [x,y,z, rx,ry,rz] ----------
+   вперёд для фигуры — её +Z; бедро rx<0 — нога вперёд, rx>0 — назад; колено rx>0 — сгиб */
+function face(fx,fz,tx,tz){return Math.atan2(tx-fx,tz-fz)/D2R;}
+var STAND={lSh:[0,0,8],rSh:[0,0,-8],lEl:[-10,0,0],rEl:[-10,0,0]};
+var GUARD={lSh:[-55,0,15],rSh:[-45,0,-15],lEl:[-110,0,0],rEl:[-115,0,0],lHip:[-12,0,4],rHip:[10,0,-4],lKnee:[12,0,0],rKnee:[14,0,0],spine:[6,0,0]};
+function P(t,root,j){return {t:t,r:root,j:j||{}};}
+function mix(a,b){var o={};for(var k in a)o[k]=a[k];for(k in b)o[k]=b[k];return o;}
+
+var g1x=-0.62,g1z=-0.35,g2x=0.68,g2z=-0.25;
+var A0=[0.15,0.95,1.9];
+var aS=[-0.38,0.95,0.38], aL=[-0.52,0.95,-0.02], aU=[0.02,0.93,0.5];
+var fG1=face(aS[0],aS[2],g1x,g1z), fG2=face(aU[0],aU[2],g2x,g2z);
+
+var KF={
+ a:[
+  P(0,  [A0[0],0.95,A0[2], 0,180,0], STAND),
+  P(1.6,[aS[0],0.95,aS[2], 0,fG1,0], mix(GUARD,{})),
+  P(2.2,[aS[0],0.93,aS[2]-0.08, 0,fG1+10,0], mix(GUARD,{lSh:[-80,0,10],lEl:[-20,0,0],rSh:[-75,0,-10],rEl:[-25,0,0],spine:[12,0,0],rHip:[-10,0,-6]})),
+  P(2.55,[aS[0],0.9,aS[2]-0.1, 0,fG1+25,0], mix(GUARD,{lSh:[-85,0,10],lEl:[-15,0,0],rSh:[-70,0,-10],rEl:[-20,0,0],spine:[14,0,-8],lKnee:[25,0,0],rHip:[-38,0,28],rKnee:[4,0,0]})),
+  P(3.0,[aS[0],0.93,aS[2]-0.05, 0,fG1+15,0], GUARD),
+  P(5.0,[aL[0],0.95,aL[2], 0,fG1,0], GUARD),
+  P(5.45,[aL[0],0.94,aL[2], 0,fG1+45,0], mix(GUARD,{spine:[-6,0,10],lKnee:[18,0,0],rHip:[-20,0,-45],rKnee:[75,0,0]})),
+  P(5.7,[aL[0],0.92,aL[2], 0,fG1+5,0], mix(GUARD,{spine:[-10,0,14],lHip:[-5,20,0],lKnee:[22,0,0],rHip:[-42,0,-12],rKnee:[8,0,0],lSh:[-40,0,30],rSh:[10,0,-60],rEl:[-40,0,0]})),
+  P(6.1,[aL[0],0.95,aL[2], 0,fG1+20,0], GUARD),
+  P(7.0,[aU[0],0.95,aU[2], 0,fG2,0], GUARD),
+  P(7.45,[aU[0],0.95,aU[2], 0,fG2+120,0], mix(GUARD,{neck:[0,-50,0],rHip:[-55,0,0],rKnee:[100,0,0]})),
+  P(7.7,[aU[0],0.95,aU[2], 0,fG2+180,0], mix(GUARD,{spine:[25,0,0],neck:[-15,-70,0],rHip:[-80,0,0],rKnee:[125,0,0],lKnee:[20,0,0]})),
+  P(7.95,[aU[0]+0.08,0.93,aU[2]-0.08, 0,fG2+180,0], mix(GUARD,{spine:[62,0,0],chest:[12,0,0],neck:[-50,-75,0],rHip:[112,0,0],rKnee:[4,0,0],lHip:[-8,0,0],lKnee:[22,0,0],lSh:[-30,0,40],rSh:[-30,0,-40]})),
+  P(8.3,[aU[0]+0.06,0.94,aU[2]-0.05, 0,fG2+180,0], mix(GUARD,{spine:[20,0,0],neck:[0,-60,0],rHip:[-40,0,0],rKnee:[110,0,0]})),
+  P(8.8,[aU[0],0.95,aU[2], 0,fG2+360,0], GUARD),
+  P(9.8,[0.38,0.95,0.2, 0,face(0.38,0.2,0.9,-0.35),0], GUARD),
+  P(10.2,[0.42,0.85,0.16, 0,face(0.38,0.2,0.9,-0.35),0], mix(GUARD,{spine:[35,0,0],lKnee:[40,0,0],rKnee:[40,0,0],lHip:[-35,0,0],rHip:[-25,0,0],rSh:[-150,0,-10],rEl:[-30,0,0]})),
+  P(10.45,[0.42,0.8,0.16, 0,face(0.38,0.2,0.9,-0.35),0], mix(GUARD,{spine:[50,0,0],lKnee:[50,0,0],rKnee:[50,0,0],lHip:[-45,0,0],rHip:[-35,0,0],rSh:[-60,0,-10],rEl:[0,0,0]})),
+  P(10.75,[0.42,0.85,0.16, 0,face(0.38,0.2,0.9,-0.35),0], mix(GUARD,{spine:[35,0,0],lKnee:[40,0,0],rKnee:[40,0,0],lHip:[-35,0,0],rHip:[-25,0,0],lSh:[-150,0,10],lEl:[-30,0,0]})),
+  P(11.0,[0.42,0.8,0.16, 0,face(0.38,0.2,0.9,-0.35),0], mix(GUARD,{spine:[50,0,0],lKnee:[50,0,0],rKnee:[50,0,0],lHip:[-45,0,0],rHip:[-35,0,0],lSh:[-60,0,10],lEl:[0,0,0]})),
+  P(11.8,[0.15,0.84,0.55, 0,200,0], {spine:[45,0,0],chest:[8,0,0],neck:[-25,0,0],lHip:[-40,0,6],rHip:[-40,0,-6],lKnee:[38,0,0],rKnee:[38,0,0],lSh:[-50,0,12],rSh:[-50,0,-12],lEl:[-5,0,0],rEl:[-5,0,0]}),
+  P(14,[0.15,0.84,0.55, 0,200,0], {spine:[45,0,0],chest:[8,0,0],neck:[-25,0,0],lHip:[-40,0,6],rHip:[-40,0,-6],lKnee:[38,0,0],rKnee:[38,0,0],lSh:[-50,0,12],rSh:[-50,0,-12],lEl:[-5,0,0],rEl:[-5,0,0]})
+ ],
+ g1:[
+  P(0,  [g1x,0.95,g1z, 0,face(g1x,g1z,0.2,1.5),0], {lSh:[-20,0,25],lEl:[-60,0,0],rSh:[-35,0,-20],rEl:[-30,0,0],spine:[-6,0,4]}),
+  P(1.2,[g1x,0.95,g1z, 0,face(g1x,g1z,0.2,1.2),0], {lSh:[-70,0,40],lEl:[-20,0,0],rSh:[-10,0,-15],spine:[-4,0,-4]}),
+  P(2.0,[g1x,0.95,g1z, 0,face(g1x,g1z,aS[0],aS[2]),0], {lSh:[-50,0,20],lEl:[-40,0,0],rSh:[-40,0,-20],rEl:[-40,0,0]}),
+  P(2.55,[g1x,0.93,g1z, 0,face(g1x,g1z,aS[0],aS[2]),0], {spine:[-15,0,0],lHip:[-30,0,0],rHip:[-45,0,0],lSh:[-90,0,40],rSh:[-100,0,-40]}),
+  P(2.95,[g1x,0.55,g1z-0.35, -55,face(g1x,g1z,aS[0],aS[2]),0], {spine:[-10,0,0],neck:[30,0,0],lHip:[-35,0,0],rHip:[-50,0,0],lSh:[-150,0,50],rSh:[-150,0,-50]}),
+  P(3.25,[g1x,0.12,g1z-0.62, -90,face(g1x,g1z,aS[0],aS[2]),0], {neck:[20,0,0],lHip:[-10,0,0],rHip:[-15,0,0],lSh:[-160,0,40],rSh:[-150,0,-50],lKnee:[10,0,0]}),
+  P(4.4,[g1x,0.12,g1z-0.62, -90,face(g1x,g1z,aS[0],aS[2]),0], {neck:[10,0,0],lKnee:[30,0,0],lHip:[-20,0,0],lSh:[-20,0,40],rSh:[-20,0,-40]}),
+  P(5.2,[g1x,0.24,g1z-0.62, -8,face(g1x,g1z,aS[0],aS[2]),0], {spine:[10,0,0],lHip:[-100,0,8],lKnee:[115,0,0],rHip:[-95,0,-8],rKnee:[100,0,0],lSh:[30,0,20],lEl:[-10,0,0],rSh:[25,0,-20]}),
+  P(5.7,[g1x,0.3,g1z-0.6, -5,face(g1x,g1z,aS[0],aS[2]),0], {spine:[15,0,0],lHip:[-100,0,8],lKnee:[115,0,0],rHip:[-90,0,-8],rKnee:[95,0,0],lSh:[25,0,20],rSh:[20,0,-20]}),
+  P(5.9,[g1x,0.2,g1z-0.62, -40,face(g1x,g1z,aS[0],aS[2])-15,25], {spine:[20,0,0],lHip:[-60,0,10],lKnee:[80,0,0],rHip:[-70,0,-25],rKnee:[60,0,-25],lSh:[-60,0,40],rSh:[-40,0,-30],neck:[25,0,0]}),
+  P(6.4,[g1x,0.12,g1z-0.66, -90,face(g1x,g1z,aS[0],aS[2])-20,10], {spine:[10,0,10],neck:[25,0,10],lHip:[-35,0,5],lKnee:[60,0,0],rHip:[-55,0,-10],rKnee:[90,0,-20],lSh:[-30,0,30],rSh:[-40,0,-20],rEl:[-90,0,0],lEl:[-90,0,0]}),
+  P(14,[g1x,0.12,g1z-0.66, -90,face(g1x,g1z,aS[0],aS[2])-20,10], {spine:[10,0,10],neck:[25,0,10],lHip:[-35,0,5],lKnee:[60,0,0],rHip:[-55,0,-10],rKnee:[90,0,-20],lSh:[-30,0,30],rSh:[-40,0,-20],rEl:[-90,0,0],lEl:[-90,0,0]})
+ ],
+ g2:[
+  P(0,  [g2x,0.95,g2z, 0,face(g2x,g2z,0.2,1.5),0], {lSh:[-30,0,20],lEl:[-50,0,0],rSh:[-75,0,-10],rEl:[-20,0,0],spine:[-4,0,-3]}),
+  P(1.4,[g2x,0.95,g2z, 0,face(g2x,g2z,0.2,1.2),0], {rSh:[-90,0,-30],rEl:[-10,0,0],spine:[-6,0,5]}),
+  P(2.6,[g2x,0.95,g2z, 0,face(g2x,g2z,g1x,g1z),0], {lSh:[-20,0,15],rSh:[-30,0,-15],lEl:[-30,0,0],rEl:[-30,0,0]}),
+  P(7.6,[g2x,0.95,g2z, 0,face(g2x,g2z,aU[0],aU[2]),0], {lSh:[-25,0,15],rSh:[-25,0,-15],lEl:[-40,0,0],rEl:[-40,0,0]}),
+  P(7.95,[g2x,0.95,g2z, 0,face(g2x,g2z,aU[0],aU[2]),0], {lSh:[-25,0,15],rSh:[-25,0,-15],lEl:[-40,0,0],rEl:[-40,0,0]}),
+  P(8.15,[g2x+0.08,0.93,g2z-0.1, 0,face(g2x,g2z,aU[0],aU[2]),0], {spine:[45,0,0],chest:[20,0,0],neck:[20,0,0],lSh:[-55,0,-10],rSh:[-55,0,10],lEl:[-110,0,0],rEl:[-110,0,0],lKnee:[15,0,0],rKnee:[15,0,0],lHip:[-10,0,0],rHip:[-10,0,0]}),
+  P(8.9,[g2x+0.12,0.5,g2z-0.16, 0,face(g2x,g2z,aU[0],aU[2]),0], {spine:[55,0,0],chest:[15,0,0],neck:[20,0,0],lHip:[-5,0,0],rHip:[-5,0,0],lKnee:[92,0,0],rKnee:[92,0,0],lSh:[-50,0,-10],rSh:[-50,0,10],lEl:[-110,0,0],rEl:[-110,0,0]}),
+  P(9.6,[g2x+0.32,0.16,g2z-0.2, 0,face(g2x,g2z,aU[0],aU[2]),80], {spine:[40,0,0],neck:[20,0,0],lHip:[-60,0,0],rHip:[-50,0,0],lKnee:[90,0,0],rKnee:[100,0,0],lSh:[-60,0,-10],rSh:[-60,0,10],lEl:[-110,0,0],rEl:[-110,0,0]}),
+  P(14,[g2x+0.32,0.16,g2z-0.2, 0,face(g2x,g2z,aU[0],aU[2]),80], {spine:[40,0,0],neck:[20,0,0],lHip:[-60,0,0],rHip:[-50,0,0],lKnee:[90,0,0],rKnee:[100,0,0],lSh:[-60,0,-10],rSh:[-60,0,10],lEl:[-110,0,0],rEl:[-110,0,0]})
+ ]
+};
+
+var MEN={a:makeMan(0x4f8f80),g1:makeMan(0xc07a6e),g2:makeMan(0xc07a6e)};
+// зрители: хозяин за стойкой и постоянники
+var extras=[];
+function still(color,x,z,ry){var J=makeMan(color);J.root.position.set(x,0.95,z);J.root.rotation.y=ry*D2R;
+  J.lSh.rotation.z=8*D2R;J.rSh.rotation.z=-8*D2R;extras.push(J);return J;}
+still(0xa8a194,0.9,-2.35,0);
+still(0xb4ad9f,-2.3,0.3,100);still(0xb4ad9f,-2.6,-0.4,95);still(0xb4ad9f,-2.45,1.0,115);
+
+function ease(x){return x*x*(3-2*x);}
+function applyKF(J,list,t){
+  var i=0;while(i<list.length-1&&list[i+1].t<=t)i++;
+  var a=list[i],b=list[Math.min(i+1,list.length-1)];
+  var u=(b.t>a.t)?ease(Math.min(1,Math.max(0,(t-a.t)/(b.t-a.t)))):0;
+  var r=[];for(var k=0;k<6;k++)r[k]=a.r[k]+(b.r[k]-a.r[k])*u;
+  J.root.position.set(r[0],r[1],r[2]);J.root.rotation.set(r[3]*D2R,r[4]*D2R,r[5]*D2R);
+  JOINTS.forEach(function(n){
+    var x=a.j[n]||[0,0,0],y=b.j[n]||[0,0,0];
+    J[n].rotation.set((x[0]+(y[0]-x[0])*u)*D2R,(x[1]+(y[1]-x[1])*u)*D2R,(x[2]+(y[2]-x[2])*u)*D2R);
+  });
+}
+
+/* ---------- вспышки ударов ---------- */
+var flashes=[
+  {t:2.55,man:"g1",joint:"lAnk",c:0xd85a30,label:"подсечка"},
+  {t:5.72,man:"g1",joint:"rKnee",c:0xd85a30,label:"колено"},
+  {t:7.95,man:"g2",joint:"chest",c:0xd85a30,label:"солнечное сплетение",dy:0.05}
+];
+flashes.forEach(function(f){
+  f.mesh=new THREE.Mesh(new THREE.SphereGeometry(0.12,18,14),new THREE.MeshBasicMaterial({color:f.c,transparent:true,opacity:0,depthWrite:false}));
+  S.add(f.mesh);
+});
+var tmp=new THREE.Vector3();
+function updFlash(t){
+  flashes.forEach(function(f){
+    var d=t-f.t,on=d>-0.05&&d<0.6;
+    f.mesh.visible=on;
+    if(!on)return;
+    MEN[f.man][f.joint].getWorldPosition(tmp);f.mesh.position.copy(tmp);f.mesh.position.y+=(f.dy||0);
+    var k=Math.max(0,d)/0.6;f.mesh.scale.setScalar(0.6+k*1.6);f.mesh.material.opacity=0.55*(1-k);
+  });
+}
+// след ноги А при уширо — дуга разворота
+var trail=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineDashedMaterial({color:0x4f8f80,dashSize:0.05,gapSize:0.04}));S.add(trail);
+var trailPts=[];
+
+/* ---------- подписи и пульс ---------- */
+var STEPS=[
+  {t:0,c:"Расстановка",s:"Двое пьяных орут у стойки. Хозяин за стойкой, постоянники смотрят."},
+  {t:1.7,c:"Подсечка",s:"Подсёк первого у стойки: подбил опорную ногу и толкнул корпус. Тот рухнул навзничь."},
+  {t:4.4,c:"Первый встаёт",s:"Начал подниматься: колени согнуты, руки в пол."},
+  {t:5.3,c:"Правый лоу-кик",s:"Разворот бедра и удар голенью с проносом по колену."},
+  {t:6.2,c:"Второй замер",s:"Стоит как вкопанный: неподвижная мишень."},
+  {t:7.2,c:"Уширо с разворота",s:"Разворот спиной, колено к груди, прямой толчок пяткой назад в солнечное сплетение."},
+  {t:8.4,c:"Второй падает",s:"Складывается пополам, на колени, на бок."},
+  {t:9.8,c:"Добил",s:"Пара ударов сверху. На всё около двух минут."},
+  {t:11.6,c:"Дыхалка на износ",s:"Руки на колени, пульс на максимуме. Ещё минута, и могли бы задавить."}
+];
+var HR=[[0,35],[1.6,55],[3,65],[5.5,75],[8,90],[10,100],[14,100]];
+function hrAt(t){for(var i=0;i<HR.length-1;i++)if(t<=HR[i+1][0]){var a=HR[i],b=HR[i+1];return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);}return 100;}
+var stepsEl=document.getElementById("steps");
+STEPS.forEach(function(s,i){var b=document.createElement("button");b.textContent=(i+1)+". "+s.c;b.onclick=function(){seek(s.t);playing=false;upd();};stepsEl.appendChild(b);s.btn=b;});
+
+/* ---------- время ---------- */
+var t=0,playing=false,speed=1,last=performance.now();
+var tl=document.getElementById("tl"),playB=document.getElementById("play");
+function seek(x){t=Math.max(0,Math.min(T_END,x));trailPts=[];}
+function upd(){playB.textContent=playing?"Пауза":(t>=T_END?"Ещё раз":"Играть");}
+playB.onclick=function(){if(t>=T_END)seek(0);playing=!playing;upd();};
+tl.oninput=function(){seek(tl.value/100);playing=false;upd();};
+document.querySelectorAll("[data-sp]").forEach(function(b){b.onclick=function(){speed=+b.dataset.sp;document.querySelectorAll("[data-sp]").forEach(function(x){x.classList.toggle("on",x===b);});};});
+var CAMS={side:[[3.0,1.8,2.9],[-0.05,0.55,-0.15]],front:[[0.1,1.5,3.6],[0,0.6,-0.1]],top:[[0.01,6.2,0.4],[0,0,-0.1]],back:null};
+var camMode="side";
+function setCam(k){camMode=k;var c=CAMS[k];if(c){var m=MOB?1.5:1,ty=MOB?-0.25:0;
+    cam.position.set(c[1][0]+(c[0][0]-c[1][0])*m,c[1][1]+(c[0][1]-c[1][1])*m+ty,c[1][2]+(c[0][2]-c[1][2])*m);ctl.target.set(c[1][0],c[1][1]+ty,c[1][2]);}
+  document.querySelectorAll("[data-cam]").forEach(function(x){x.classList.toggle("on",x.dataset.cam===k);});}
+document.querySelectorAll("[data-cam]").forEach(function(b){b.onclick=function(){setCam(b.dataset.cam);};});
+canvas.addEventListener("pointerdown",function(){document.getElementById("hint").classList.add("off");if(camMode==="back")setCam("free");});
+setTimeout(function(){document.getElementById("hint").classList.add("off");},4000);
+document.addEventListener("keydown",function(e){if(e.key===" "){e.preventDefault();playB.onclick();}});
+
+var MOB=false;
+var lastW=0,lastH=0;
+function resize(){var w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight,was=MOB;lastW=w;lastH=h;MOB=w<640||w/h<0.9;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=MOB?52:42;cam.updateProjectionMatrix();if(was!==MOB&&camMode!=="back"&&camMode!=="free")setCam(camMode);}
+addEventListener("resize",resize);resize();setCam("side");
+
+var capEl=document.getElementById("cap"),subEl=document.getElementById("sub"),hrEl=document.getElementById("hr"),ttEl=document.getElementById("tt");
+var curStep=-1;
+function frame(now){
+  if(canvas.clientWidth!==lastW||canvas.clientHeight!==lastH)resize();
+  var dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(playing){t+=dt*speed;if(t>=T_END){t=T_END;playing=false;upd();}}
+  for(var k in MEN)applyKF(MEN[k],KF[k],t);
+  // дыхание в конце
+  if(t>11.8){var br=Math.sin(t*9)*0.5+0.5;MEN.a.chest.rotation.x+=br*4*D2R;MEN.a.root.position.y+=br*0.012;}
+  extras.forEach(function(J,i){J.chest.rotation.x=Math.sin(now/900+i)*1.5*D2R;});
+  // зрители отшатнулись после лоу-кика
+  var back=Math.min(1,Math.max(0,(t-5.8)/0.6));extras.slice(1).forEach(function(J,i){J.root.position.x=[-2.3,-2.6,-2.45][i]-back*0.35;J.chest.rotation.x=-back*8*D2R;});
+  updFlash(t);
+  // след правой стопы А во время уширо
+  if(t>7.2&&t<8.4){MEN.a.rAnk.getWorldPosition(tmp);var p=tmp.clone();if(!trailPts.length||p.distanceTo(trailPts[trailPts.length-1])>0.02)trailPts.push(p);}
+  else if(t<7.2||t>9.5)trailPts=[];
+  trail.geometry.setFromPoints(trailPts.length>1?trailPts:[new THREE.Vector3(),new THREE.Vector3()]);trail.computeLineDistances();trail.visible=trailPts.length>1;
+  if(camMode==="back"){MEN.a.root.getWorldPosition(tmp);var ry=MEN.a.root.rotation.y;
+    var bd=MOB?2.8:1.9;cam.position.set(tmp.x-Math.sin(ry)*bd,MOB?2.1:1.75,tmp.z-Math.cos(ry)*bd);ctl.target.set(tmp.x+Math.sin(ry)*0.8,0.7,tmp.z+Math.cos(ry)*0.8);}
+  var s=0;for(var i=0;i<STEPS.length;i++)if(t>=STEPS[i].t)s=i;
+  if(s!==curStep){curStep=s;capEl.textContent=STEPS[s].c;subEl.textContent=STEPS[s].s;STEPS.forEach(function(x,k){x.btn.classList.toggle("on",k===s);});
+    var b=STEPS[s].btn;stepsEl.scrollTo({left:b.offsetLeft-stepsEl.clientWidth/2+b.offsetWidth/2,behavior:"smooth"});}
+  hrEl.style.width=hrAt(t)+"%";
+  tl.value=Math.round(t*100);ttEl.textContent=t.toFixed(1)+" с";
+  ctl.update();R.render(S,cam);requestAnimationFrame(frame);
+}
+upd();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
