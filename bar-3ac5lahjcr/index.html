@@ -135,7 +135,7 @@ function mix(a,b){var o={};for(var k in a)o[k]=a[k];for(k in b)o[k]=b[k];return 
 var g1x=-0.62,g1z=-0.35,g2x=0.68,g2z=-0.25;
 var A0=[0.15,0.95,1.9];
 var aS=[-0.38,0.95,0.38], aL=[-0.52,0.95,-0.02], aU=[0.02,0.93,0.5];
-var fG1=face(aS[0],aS[2],g1x,g1z), fG2=face(aU[0],aU[2],g2x,g2z);
+var fG1=face(aS[0],aS[2],g1x,g1z), fG2=face(aU[0],aU[2],g2x,g2z), FJ=face(0.55,-0.05,1.0,-0.45);
 
 var KF={
  a:[
@@ -154,11 +154,13 @@ var KF={
   P(7.95,[aU[0]+0.08,0.93,aU[2]-0.08, 0,fG2+180,0], mix(GUARD,{spine:[62,0,0],chest:[12,0,0],neck:[-50,-75,0],rHip:[112,0,0],rKnee:[4,0,0],lHip:[-8,0,0],lKnee:[22,0,0],lSh:[-30,0,40],rSh:[-30,0,-40]})),
   P(8.3,[aU[0]+0.06,0.94,aU[2]-0.05, 0,fG2+180,0], mix(GUARD,{spine:[20,0,0],neck:[0,-60,0],rHip:[-40,0,0],rKnee:[110,0,0]})),
   P(8.8,[aU[0],0.95,aU[2], 0,fG2+360,0], GUARD),
-  P(9.8,[0.38,0.95,0.2, 0,face(0.38,0.2,0.9,-0.35),0], GUARD),
-  P(10.2,[0.42,0.85,0.16, 0,face(0.38,0.2,0.9,-0.35),0], mix(GUARD,{spine:[35,0,0],lKnee:[40,0,0],rKnee:[40,0,0],lHip:[-35,0,0],rHip:[-25,0,0],rSh:[-150,0,-10],rEl:[-30,0,0]})),
-  P(10.45,[0.42,0.8,0.16, 0,face(0.38,0.2,0.9,-0.35),0], mix(GUARD,{spine:[50,0,0],lKnee:[50,0,0],rKnee:[50,0,0],lHip:[-45,0,0],rHip:[-35,0,0],rSh:[-60,0,-10],rEl:[0,0,0]})),
-  P(10.75,[0.42,0.85,0.16, 0,face(0.38,0.2,0.9,-0.35),0], mix(GUARD,{spine:[35,0,0],lKnee:[40,0,0],rKnee:[40,0,0],lHip:[-35,0,0],rHip:[-25,0,0],lSh:[-150,0,10],lEl:[-30,0,0]})),
-  P(11.0,[0.42,0.8,0.16, 0,face(0.38,0.2,0.9,-0.35),0], mix(GUARD,{spine:[50,0,0],lKnee:[50,0,0],rKnee:[50,0,0],lHip:[-45,0,0],rHip:[-35,0,0],lSh:[-60,0,10],lEl:[0,0,0]})),
+  P(9.6,[0.55,0.95,-0.05, 0,FJ,0], GUARD),
+  P(10.0,[0.92,1.2,-0.4, 0,FJ,0], {spine:[15,0,0],lHip:[-35,0,8],rHip:[-35,0,-8],lKnee:[55,0,0],rKnee:[55,0,0],lSh:[-30,0,45],rSh:[-30,0,-45],lEl:[-40,0,0],rEl:[-40,0,0]}),
+  P(10.25,[0.92,1.5,-0.4, 0,FJ,0], {spine:[5,0,0],lHip:[-8,0,6],rHip:[-8,0,-6],lKnee:[10,0,0],rKnee:[10,0,0],lSh:[-60,0,50],rSh:[-60,0,-50],lEl:[-20,0,0],rEl:[-20,0,0]}),
+  P(10.5,[0.95,1.18,-0.42, 0,FJ,0], {spine:[18,0,0],lHip:[-40,0,8],rHip:[-40,0,-8],lKnee:[65,0,0],rKnee:[65,0,0],lSh:[-20,0,40],rSh:[-20,0,-40],lEl:[-40,0,0],rEl:[-40,0,0]}),
+  P(10.75,[0.95,1.5,-0.42, 0,FJ,0], {spine:[5,0,0],lHip:[-8,0,6],rHip:[-8,0,-6],lKnee:[10,0,0],rKnee:[10,0,0],lSh:[-60,0,50],rSh:[-60,0,-50],lEl:[-20,0,0],rEl:[-20,0,0]}),
+  P(11.0,[0.95,1.18,-0.42, 0,FJ,0], {spine:[18,0,0],lHip:[-40,0,8],rHip:[-40,0,-8],lKnee:[65,0,0],rKnee:[65,0,0],lSh:[-20,0,40],rSh:[-20,0,-40],lEl:[-40,0,0],rEl:[-40,0,0]}),
+  P(11.35,[0.5,0.95,0.1, 0,FJ,0], GUARD),
   P(11.8,[0.15,0.84,0.55, 0,200,0], {spine:[45,0,0],chest:[8,0,0],neck:[-25,0,0],lHip:[-40,0,6],rHip:[-40,0,-6],lKnee:[38,0,0],rKnee:[38,0,0],lSh:[-50,0,12],rSh:[-50,0,-12],lEl:[-5,0,0],rEl:[-5,0,0]}),
   P(14,[0.15,0.84,0.55, 0,200,0], {spine:[45,0,0],chest:[8,0,0],neck:[-25,0,0],lHip:[-40,0,6],rHip:[-40,0,-6],lKnee:[38,0,0],rKnee:[38,0,0],lSh:[-50,0,12],rSh:[-50,0,-12],lEl:[-5,0,0],rEl:[-5,0,0]})
  ],
@@ -189,8 +191,18 @@ var KF={
  ]
 };
 
+// повороты кратчайшим путём: без выдуманных оборотов (полный разворот только в уширо, шагами <180°)
+for(var kk in KF){var L=KF[kk];for(var q=1;q<L.length;q++){var pr=L[q-1].r[4];while(L[q].r[4]-pr>180)L[q].r[4]-=360;while(pr-L[q].r[4]>180)L[q].r[4]+=360;}}
 var MEN={a:makeMan(0x4f8f80),g1:makeMan(0xc07a6e),g2:makeMan(0xc07a6e)};
 // зрители: хозяин за стойкой и постоянники
+// прыжки А — точно на корпус лежащего второго
+(function(){applyKF(MEN.g2,KF.g2,10.5);MEN.g2.root.updateMatrixWorld(true);var v=new THREE.Vector3();MEN.g2.chest.getWorldPosition(v);
+  var L=KF.a,ap=null;L.forEach(function(k){if(k.t>=9.59&&k.t<=9.61)ap=k;});
+  var dx=0.15-v.x,dz=0.55-v.z,dl=Math.hypot(dx,dz)||1;ap.r[0]=v.x+dx/dl*0.5;ap.r[2]=v.z+dz/dl*0.5;
+  var fj=face(ap.r[0],ap.r[2],v.x,v.z);
+  L.forEach(function(k){if(k.t>=9.59&&k.t<=11.01){k.r[4]=fj;if(k.t>9.7){k.r[0]=v.x;k.r[2]=v.z;}}});
+  for(var q=1;q<L.length;q++){var pr=L[q-1].r[4];while(L[q].r[4]-pr>180)L[q].r[4]-=360;while(pr-L[q].r[4]>180)L[q].r[4]+=360;}
+})();
 var extras=[];
 function still(color,x,z,ry){var J=makeMan(color);J.root.position.set(x,0.95,z);J.root.rotation.y=ry*D2R;
   J.lSh.rotation.z=8*D2R;J.rSh.rotation.z=-8*D2R;extras.push(J);return J;}
@@ -214,7 +226,9 @@ function applyKF(J,list,t){
 var flashes=[
   {t:2.55,man:"g1",joint:"lAnk",c:0xd85a30,label:"подсечка"},
   {t:5.72,man:"g1",joint:"rKnee",c:0xd85a30,label:"колено"},
-  {t:7.95,man:"g2",joint:"chest",c:0xd85a30,label:"солнечное сплетение",dy:0.05}
+  {t:7.95,man:"g2",joint:"chest",c:0xd85a30,label:"солнечное сплетение",dy:0.05},
+  {t:10.5,man:"g2",joint:"chest",c:0xd85a30},
+  {t:11.0,man:"g2",joint:"chest",c:0xd85a30}
 ];
 flashes.forEach(function(f){
   f.mesh=new THREE.Mesh(new THREE.SphereGeometry(0.12,18,14),new THREE.MeshBasicMaterial({color:f.c,transparent:true,opacity:0,depthWrite:false}));
@@ -243,10 +257,10 @@ var STEPS=[
   {t:6.2,c:"Второй замер",s:"Стоит как вкопанный: неподвижная мишень."},
   {t:7.2,c:"Уширо с разворота",s:"Разворот спиной, колено к груди, прямой толчок пяткой назад в солнечное сплетение."},
   {t:8.4,c:"Второй падает",s:"Складывается пополам, на колени, на бок."},
-  {t:9.8,c:"Добил",s:"Пара ударов сверху. На всё около двух минут."},
+  {t:9.6,c:"Попрыгал сверху",s:"Запрыгнул на второго и попрыгал. Отсюда пульс в потолок. На всё около двух минут."},
   {t:11.6,c:"Дыхалка на износ",s:"Руки на колени, пульс на максимуме. Ещё минута, и могли бы задавить."}
 ];
-var HR=[[0,35],[1.6,55],[3,65],[5.5,75],[8,90],[10,100],[14,100]];
+var HR=[[0,35],[1.6,55],[3,65],[5.5,75],[8,85],[9.6,88],[11,100],[14,100]];
 function hrAt(t){for(var i=0;i<HR.length-1;i++)if(t<=HR[i+1][0]){var a=HR[i],b=HR[i+1];return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);}return 100;}
 var stepsEl=document.getElementById("steps");
 STEPS.forEach(function(s,i){var b=document.createElement("button");b.textContent=(i+1)+". "+s.c;b.onclick=function(){seek(s.t);playing=false;upd();};stepsEl.appendChild(b);s.btn=b;});
