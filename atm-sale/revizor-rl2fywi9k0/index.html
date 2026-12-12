@@ -1,0 +1,950 @@
+<!-- https://uvedomlenie.github.io/capybara-clicker-etazh9000/atm-sale/revizor-rl2fywi9k0/ -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ре:Визор — тайная проверка отдела продаж. Три находки бесплатно</title>
+<meta name="description" content="Проходим путь вашего клиента инкогнито: сайт, заявка, звонок, мессенджеры, почта. Показываем собственнику, где теряются клиенты. Три находки — бесплатно.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="К вам едет Ре:Визор. Инкогнито">
+<meta property="og:description" content="Тайно проверим, где ваш отдел продаж теряет клиентов. Три находки с записями — бесплатно.">
+<meta property="og:image" content="https://uvedomlenie.github.io/capybara-clicker-etazh9000/atm-sale/revizor-8m8k4zpzgi/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d1628">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Oranienbaum&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Раскладка: театр. Тёмная сцена (ночной синий бархат), на неё по очереди выносят бумаги:
+   афиша → программка → предписание → акт → билеты. Финал&nbsp;— немая сцена под лучом. */
+:root{
+  --night:#0d1628;      /* сцена */
+  --night-2:#131f36;    /* вторая полоса */
+  --night-3:#1c2a46;    /* поднятые поверхности */
+  --paper:#eee5d1;      /* бумага афиши */
+  --paper-2:#f7f1e4;    /* свежий лист */
+  --paper-3:#e4d9c1;    /* плашка на бумаге */
+  --ink:#151b28;        /* чернила */
+  --ink-soft:#4b5262;
+  --wax:#8f1d2c;        /* сургуч, бордо */
+  --wax-hi:#a5293a;
+  --wax-lit:#d8676f;    /* сургуч на тёмном */
+  --velvet-d:#3e0b14;
+  --velvet:#64131f;
+  --velvet-l:#86202f;
+  --gold:#c6a15b;       /* латунь&nbsp;— чуть-чуть */
+  --lamp:#ffe8b8;
+  --boards:#1d160f;
+  --mist:#a3aec2;       /* приглушённый текст на сцене */
+  --line:rgba(238,229,209,.14);
+  --rule:rgba(21,27,40,.2);
+
+  --display:"Oranienbaum","Bodoni 72","Didot",Georgia,serif;
+  --serif:"Old Standard TT",Georgia,"Times New Roman",serif;
+  --sans:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--night);color:var(--paper);font:400 16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,dl,dd,blockquote,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+a{color:inherit}
+svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1160px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- типографика ---------- */
+h2{font:400 clamp(40px,10.4vw,78px)/.98 var(--display);letter-spacing:-.005em;text-wrap:balance}
+.lead{font-size:clamp(17px,2.1vw,19px);line-height:1.55;color:var(--mist);max-width:34em}
+.kicker{display:flex;align-items:center;gap:12px;font:600 12px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mist)}
+.kicker::before{content:"";width:26px;height:1px;background:var(--gold);flex:none}
+.sec{padding-block:76px}
+.sec-head{display:grid;gap:18px}
+.sec-head > div{display:grid;gap:16px}
+.alt{background:var(--night-2)}
+
+/* ---------- кнопки ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 24px;font:600 16px/1.2 var(--sans);text-decoration:none;text-align:center;border:1px solid transparent;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.btn-wax{background:var(--wax);color:var(--paper-2);box-shadow:inset 0 0 0 4px var(--wax),inset 0 0 0 5px rgba(198,161,91,.55)}
+.btn-wax:hover{background:var(--wax-hi);box-shadow:inset 0 0 0 4px var(--wax-hi),inset 0 0 0 5px rgba(198,161,91,.75)}
+.btn-line{border-color:rgba(238,229,209,.4);color:var(--paper)}
+.btn-line:hover{border-color:var(--paper)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btns .btn{flex:1 1 200px}
+
+/* ---------- шапка ---------- */
+.top{position:sticky;top:0;z-index:30;background:rgba(13,22,40,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(198,161,91,.28)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font:400 29px/1 var(--display);text-decoration:none;color:var(--paper);white-space:nowrap}
+.logo svg{width:28px;flex:none;fill:none;stroke:var(--gold);stroke-width:2.2}
+.logo b,.c{color:var(--wax-lit);font-weight:400}
+.top-nav{display:flex;align-items:center;gap:20px}
+.back{font-size:14px;color:var(--mist);text-decoration:none;white-space:nowrap}
+.back:hover{color:var(--paper)}
+.top .btn{min-height:42px;padding:9px 16px;font-size:14px}
+@media (max-width:539px){.top .back{display:none}}
+.own{display:block;padding:11px 16px;background:var(--gold);color:var(--night);text-align:center;font-size:15px;font-weight:700;text-decoration:none;line-height:1.3}
+.own:hover{background:#d8b56f}
+.intro{display:none}
+@media (max-width:959px){
+  .intro{display:block;margin:0;padding:14px 18px 16px;background:var(--night-2);border-bottom:1px solid rgba(198,161,91,.28);text-align:center;font-weight:600;font-size:17px;line-height:1.4;color:var(--paper)}
+  .stage-copy .plain{display:none}
+}
+.pg-title{font-size:clamp(32px,8.4vw,54px)!important;line-height:1.05!important}
+.sum-line{margin:40px 0 0;font-weight:600;font-size:clamp(18px,2.4vw,21px);line-height:1.4;color:var(--paper)}
+
+/* ---------- сцена (первый экран) ---------- */
+.stage{position:relative;overflow:hidden;padding-block:92px 96px;
+  background:
+    radial-gradient(ellipse 60% 48% at 50% 0,rgba(255,226,170,.16),transparent 72%),
+    radial-gradient(ellipse 70% 30% at 50% 100%,rgba(255,200,120,.12),transparent 70%),
+    var(--night)}
+.valance{position:absolute;inset:0 0 auto;height:58px;z-index:3;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 18px) top/100% 22px no-repeat,
+    linear-gradient(var(--velvet-d),var(--velvet)) top/100% 22px no-repeat,
+    radial-gradient(ellipse 50% 100% at 50% 0,var(--velvet) 0 95%,transparent 97%) 0 22px/76px 30px repeat-x,
+    radial-gradient(ellipse 50% 100% at 50% 0,var(--gold) 0 95%,transparent 97%) 0 22px/76px 33px repeat-x;
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.drape{position:absolute;top:0;bottom:30px;width:clamp(30px,10vw,140px);z-index:1;pointer-events:none}
+.drape svg{width:100%;height:100%}
+.drape-l{left:0}
+.drape-r{right:0;transform:scaleX(-1)}
+.drape::after{content:"";position:absolute;top:55%;left:22%;width:12px;height:22px;border-radius:50% 50% 40% 40%;background:linear-gradient(var(--gold),#8a6a33);box-shadow:0 4px 8px rgba(0,0,0,.4)}
+.curtain{position:absolute;inset:0;z-index:4;display:flex;pointer-events:none}
+.curtain i{flex:1;background:repeating-linear-gradient(90deg,var(--velvet-d) 0,var(--velvet) 16px,var(--velvet-l) 27px,var(--velvet) 38px,var(--velvet-d) 52px);box-shadow:inset 0 -80px 80px -20px rgba(0,0,0,.5)}
+.curtain i:first-child{animation:openL 1.5s cubic-bezier(.66,0,.3,1) .3s forwards}
+.curtain i:last-child{animation:openR 1.5s cubic-bezier(.66,0,.3,1) .3s forwards}
+@keyframes openL{to{transform:translateX(-101%);visibility:hidden}}
+@keyframes openR{to{transform:translateX(101%);visibility:hidden}}
+.footlights{position:absolute;left:0;right:0;bottom:0;height:30px;z-index:3;
+  background:
+    radial-gradient(circle at 50% 42%,var(--lamp) 0 2.5px,rgba(255,214,140,.55) 3.5px,transparent 11px) 0 0/46px 30px repeat-x,
+    linear-gradient(#2a2016,var(--boards))}
+.stage-grid{position:relative;z-index:2;display:grid;gap:40px;justify-items:center}
+
+/* афиша */
+.poster{position:relative;width:100%;max-width:500px;background-color:var(--paper);color:var(--ink);padding:30px 22px 26px;transform:rotate(-.7deg);
+  background-image:radial-gradient(ellipse at 18% 8%,rgba(255,255,255,.45),transparent 55%),radial-gradient(ellipse at 92% 100%,rgba(120,80,30,.16),transparent 60%);
+  box-shadow:0 34px 60px -22px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.25)}
+.poster::before{content:"";position:absolute;inset:9px;border:1px solid rgba(21,27,40,.55);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px rgba(21,27,40,.3);pointer-events:none}
+.p-top,.d-form,.pg-top{display:flex;align-items:center;gap:10px;font:600 11px/1.35 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);text-align:center}
+.p-top::before,.p-top::after,.pg-top::before,.pg-top::after{content:"";flex:1;height:1px;background:currentColor;opacity:.45}
+.poster h1{display:grid;justify-items:center;text-align:center;margin:18px 0 0;font-weight:400}
+.p-pre{font:italic 400 clamp(23px,6.2vw,30px)/1 var(--serif)}
+.p-title{font:400 clamp(64px,21vw,120px)/.9 var(--display);margin-top:8px;letter-spacing:-.01em}
+.p-title b{color:var(--wax);font-weight:400}
+.p-incog{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:12px;font:600 13px/1 var(--sans);letter-spacing:.5em;text-transform:uppercase;color:var(--wax)}
+.p-incog span{margin-right:-.5em}
+.p-incog::before,.p-incog::after{content:"";flex:1;max-width:70px;height:1px;background:currentColor}
+.p-genre{margin-top:14px;text-align:center;font:italic 400 19px/1.3 var(--serif);color:var(--ink-soft)}
+.cast{margin-top:20px;padding-top:16px;border-top:1px solid rgba(21,27,40,.35)}
+.cast-h{text-align:center;font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px}
+.cast dl{display:grid;gap:7px}
+.cast dl div{display:flex;align-items:baseline}
+.cast dt{flex:1;display:flex;align-items:baseline;gap:6px;font:700 17px/1.3 var(--serif)}
+.cast dt::after{content:"";flex:1;min-width:14px;border-bottom:2px dotted rgba(21,27,40,.45);transform:translateY(-4px)}
+.cast dd{margin-left:6px;font:italic 400 17px/1.3 var(--serif);text-align:right}
+.p-free{margin-top:20px;padding-top:16px;border-top:3px double rgba(21,27,40,.55);text-align:center;display:grid;gap:4px}
+.p-free b{font:400 clamp(27px,7.4vw,34px)/1.05 var(--display);color:var(--wax);font-weight:400}
+.p-free span{font-size:14px;color:var(--ink-soft)}
+.p-censor{margin-top:16px;text-align:center;font:500 10px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);opacity:.85}
+
+.stage-copy{width:100%;max-width:520px;display:grid;gap:22px}
+.say{font:italic 400 clamp(26px,6.6vw,38px)/1.15 var(--serif);color:var(--paper);text-wrap:balance}
+.stage-copy .lead{color:#cfd5e0}
+.fine{font-size:14px;color:var(--mist)}
+.ticks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px;font-size:15px;color:#cfd5e0}
+.ticks li{padding-left:24px;text-indent:-24px}
+.ticks li::before{content:"✓\00a0\00a0";color:var(--gold);font-weight:700}
+.now{margin:12px 0 0;color:#cfd5e0}
+
+/* ---------- в пути (карета) ---------- */
+.tract{background:var(--night-2);padding-top:44px;border-bottom:1px solid var(--line)}
+.tract-head{display:grid;gap:10px}
+.epi{font:italic 400 15px/1.45 var(--serif);color:var(--mist);max-width:30em}
+.epi cite{font-style:normal;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-top:4px;opacity:.8}
+.tract-line{font:italic 400 clamp(24px,5.8vw,34px)/1.2 var(--serif);text-wrap:balance}
+.tract-line b{font:400 1.18em/1 var(--display);font-style:normal;color:var(--gold)}
+.road{position:relative;height:150px;margin-top:8px;overflow:hidden}
+.road::before{content:"";position:absolute;left:0;right:0;bottom:24px;height:2px;background:repeating-linear-gradient(90deg,rgba(163,174,194,.55) 0 18px,transparent 18px 30px)}
+.verst{position:absolute;bottom:25px;left:var(--x);width:9px;height:54px;background:repeating-linear-gradient(-40deg,var(--paper) 0 7px,#05080f 7px 14px);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.verst em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:4px;min-width:26px;text-align:center;background:var(--paper);color:var(--ink);font:400 17px/1 var(--display);font-style:normal;padding:4px 6px 3px;transition:background-color .3s,color .3s}
+.verst.on em{background:var(--gold);color:var(--ink)}
+.firm{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:25px;width:clamp(58px,9vw,84px)}
+.firm svg{width:100%;fill:none;stroke:var(--paper);stroke-width:2;stroke-linejoin:round}
+.firm span{position:absolute;top:calc(100% + 6px);right:0;font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mist);white-space:nowrap}
+.carriage{position:absolute;left:24%;bottom:20px;width:clamp(118px,19vw,186px);will-change:transform}
+.live .carriage{left:0}
+.carriage .c-fill{fill:var(--paper)}
+.carriage .c-line{fill:none;stroke:var(--paper);stroke-width:2.5;stroke-linecap:round}
+.carriage .c-cut{fill:none;stroke:var(--night-2);stroke-width:1.6}
+.carriage .c-win{fill:var(--night-2)}
+.carriage .c-gold{fill:var(--gold)}
+.wheel{transform-box:fill-box;transform-origin:50% 50%;transform:rotate(var(--rot,0deg))}
+.wheel circle{fill:none;stroke:var(--gold);stroke-width:3}
+.wheel path{stroke:var(--gold);stroke-width:1.6}
+.wheel .hub{fill:var(--gold);stroke:none}
+
+/* ---------- программка (где теряются) ---------- */
+.programme{position:relative;margin-top:44px;background:var(--paper);color:var(--ink);padding:34px 22px 22px;box-shadow:0 30px 60px -28px rgba(0,0,0,.8)}
+.programme::before{content:"";position:absolute;inset:9px;border:1px solid rgba(21,27,40,.5);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px rgba(21,27,40,.25);pointer-events:none}
+.pg-head{display:grid;gap:8px;text-align:center;margin-bottom:22px}
+.pg-title{font:400 clamp(44px,12vw,68px)/1 var(--display)}
+.pg-sub{font:italic 400 17px/1.35 var(--serif);color:var(--ink-soft)}
+.roles li{padding:16px 0 18px;border-top:1px solid var(--rule)}
+.role-line{display:flex;align-items:last baseline;gap:8px}
+.role-name{min-width:0;font:700 19px/1.25 var(--serif)}
+.role-line i{flex:1 1 18px;min-width:18px;border-bottom:2px dotted rgba(21,27,40,.4);transform:translateY(-5px)}
+.role-ch{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--wax);white-space:nowrap}
+.roles p{margin-top:7px;font-size:15px;line-height:1.5;color:var(--ink-soft);max-width:34em}
+.gogol{margin-top:60px;display:grid;gap:14px;position:relative;padding-left:4px}
+.gogol blockquote{font:italic 400 clamp(32px,8.6vw,62px)/1.08 var(--serif);text-wrap:balance;max-width:16em}
+.gogol .q{font:400 1.25em/0 var(--display);color:var(--wax-lit)}
+.gogol .qo{margin-right:.08em}
+.gogol figcaption{display:grid;gap:6px;color:var(--mist);font-size:15px;max-width:34em}
+.gogol cite{font-style:normal;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+
+/* ---------- четыре действия ---------- */
+.acts{margin-top:44px;display:grid}
+.acts li{display:grid;grid-template-columns:70px minmax(0,1fr);column-gap:16px;padding:28px 0;border-top:1px solid var(--line)}
+.acts li:last-child{border-bottom:1px solid var(--line)}
+.roman{grid-row:1 / span 3;font:400 78px/.82 var(--display);color:transparent;-webkit-text-stroke:1.2px var(--gold);text-align:center}
+.act-no{display:flex;align-items:center;gap:12px;font:600 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mist)}
+.act-no svg{width:36px;height:24px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.acts h3{margin-top:8px;font:400 31px/1.05 var(--display);text-wrap:balance}
+.acts .txt{margin-top:10px;color:var(--mist)}
+.tag{display:inline-block;margin-left:6px;vertical-align:.3em;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--wax-lit);border:1px solid currentColor;padding:5px 7px}
+
+/* ---------- предписание (что получите) ---------- */
+.get-grid{display:grid;gap:44px}
+.get-grid > *,.act-wrap > *,.stage-grid > *{min-width:0}
+.decree{position:relative;background-color:var(--paper-2);color:var(--ink);padding:32px 22px 132px;transform:rotate(.6deg);box-shadow:0 30px 60px -26px rgba(0,0,0,.85);
+  background-image:linear-gradient(transparent 0 96%,rgba(21,27,40,.04) 96%);background-size:100% 30px}
+.decree::before{content:"";position:absolute;inset:9px;border:1px solid rgba(21,27,40,.35);pointer-events:none}
+.d-form{justify-content:center}
+.d-title{margin-top:8px;text-align:center;font:400 clamp(38px,10.6vw,70px)/1 var(--display);letter-spacing:.02em}
+.d-sub{margin-top:6px;text-align:center;font:italic 400 17px/1.35 var(--serif);color:var(--ink-soft)}
+.d-list{margin-top:22px;counter-reset:d}
+.d-list li{counter-increment:d;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--rule)}
+.d-list li::before{content:counter(d) ".";font:400 27px/1 var(--display);color:var(--wax)}
+.d-list b{display:block;font:700 18px/1.3 var(--serif)}
+.d-list span{display:block;margin-top:2px;font-size:15px;line-height:1.5;color:var(--ink-soft)}
+.d-sign{position:absolute;left:24px;right:24px;bottom:34px;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid rgba(21,27,40,.45);padding-bottom:6px;font-size:13px;color:var(--ink-soft)}
+.d-sign i{font:italic 400 26px/1 var(--serif);color:var(--ink)}
+.seal{position:absolute;left:50%;bottom:4px;width:100px;margin-left:-50px;filter:drop-shadow(0 3px 3px rgba(60,10,15,.35))}
+
+/* ---------- труппа ---------- */
+.troupe{margin-top:48px;display:grid;gap:52px}
+.actor{display:grid;gap:14px;justify-items:start;align-content:start;min-width:0}
+.cameo{width:100px;height:124px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);box-shadow:inset 0 0 0 5px var(--night-2),inset 0 0 0 6px rgba(198,161,91,.45);background:radial-gradient(ellipse at 50% 30%,var(--night-3),var(--night-2) 70%)}
+.cameo svg{width:60px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.actor-role{font:600 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--wax-lit)}
+.actor h3{font:400 clamp(60px,16vw,96px)/.9 var(--display)}
+.actor .bio{color:var(--mist);max-width:32em}
+.orn{display:flex;align-items:center;gap:14px;color:var(--gold)}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:currentColor;opacity:.5}
+.orn i{width:7px;height:7px;background:currentColor;transform:rotate(45deg)}
+
+/* ---------- акт проверки ---------- */
+.act{position:relative;margin-top:44px;background:var(--paper-2);color:var(--ink);padding:30px 20px 26px;box-shadow:0 30px 60px -26px rgba(0,0,0,.85)}
+.act-head{display:grid;gap:12px;padding:0 100px 18px 0;border-bottom:2px solid var(--ink)}
+.act-title{font:400 clamp(38px,10vw,58px)/1 var(--display);letter-spacing:.03em}
+.act-meta{display:grid;gap:3px;font-size:14px;color:var(--ink-soft)}
+.act-meta b{font-weight:600;color:var(--ink)}
+.find{display:grid;gap:10px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.find:last-of-type{border-bottom:0}
+.find .no{font:600 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--wax)}
+.find h3{font:700 22px/1.25 var(--serif);text-wrap:balance}
+.find p{color:#333a47;max-width:38em}
+.fix{background:var(--paper-3);border-left:3px solid var(--ink);padding:12px 15px;font-size:15px;line-height:1.5;color:#232a37}
+.fix b{font-weight:600}
+.line{display:block;margin-top:10px;font:italic 400 18px/1.5 var(--serif);color:var(--ink)}
+.line .who{font:600 12px/1 var(--sans);font-style:normal;letter-spacing:.16em;text-transform:uppercase;margin-right:4px}
+.line .rem{color:var(--ink-soft)}
+.act-foot{margin-top:18px;font-size:14px;color:var(--ink-soft)}
+.stamp2{position:absolute;top:18px;right:12px;width:104px;transform:rotate(9deg);mix-blend-mode:multiply;opacity:.9;pointer-events:none}
+.js .act:not(.stamped) .stamp2{opacity:0}
+.act.stamped .stamp2{animation:slam .55s cubic-bezier(.3,1.5,.5,1) both}
+.act.stamped{animation:thump .35s .22s ease-out}
+@keyframes slam{0%{opacity:0;transform:rotate(9deg) scale(2.6)}55%{opacity:1;transform:rotate(9deg) scale(.94)}100%{opacity:.9;transform:rotate(9deg) scale(1)}}
+@keyframes thump{40%{transform:translateY(3px)}}
+
+/* ---------- билеты ---------- */
+.tickets{margin-top:44px;display:grid;gap:22px}
+.tickets > li{filter:drop-shadow(0 18px 22px rgba(0,0,0,.5))}
+.ticket{display:grid;grid-template-columns:58px minmax(0,1fr);height:100%;background:var(--paper);color:var(--ink);
+  -webkit-mask:radial-gradient(circle 10px at 58px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at 58px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 10px at 58px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at 58px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.stub{display:flex;align-items:center;justify-content:center;gap:10px;writing-mode:vertical-rl;transform:rotate(180deg);border-left:2px dashed rgba(21,27,40,.35);background:var(--paper-3);color:var(--ink-soft);font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:18px 0}
+.stub b{font:400 20px/1 var(--display);letter-spacing:.02em;text-transform:none;color:var(--ink)}
+.ticket.hot .stub{background:var(--wax);color:rgba(247,241,228,.8)}
+.ticket.hot .stub b{color:var(--paper-2)}
+.t-body{display:flex;flex-direction:column;gap:10px;padding:24px 20px 22px}
+.t-lbl{font:600 11px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.ticket.hot .t-lbl{color:var(--wax)}
+.t-body h3{font:400 32px/1.02 var(--display)}
+.t-txt{color:var(--ink-soft);font-size:15px;line-height:1.5}
+.t-price{margin-top:auto;padding-top:14px;border-top:1px solid var(--rule);font:400 25px/1.1 var(--display);color:var(--ink)}
+.ticket.hot .t-price{color:var(--wax)}
+.beta{margin-top:30px;display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border:1px dashed rgba(238,229,209,.3);max-width:760px}
+.beta p{color:#cfd5e0;font-size:15px}
+.beta b{color:var(--paper)}
+.lampdot{flex:0 0 10px;height:10px;border-radius:50%;background:var(--lamp);margin-top:7px;box-shadow:0 0 0 4px rgba(255,214,140,.15),0 0 14px rgba(255,214,140,.6)}
+
+/* ---------- антракт (вопросы) ---------- */
+.faq{margin-top:36px;border-top:1px solid var(--line);max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;position:relative;padding:20px 44px 20px 0;font:700 20px/1.3 var(--serif)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:8px;top:50%;width:14px;height:14px;margin-top:-7px;background:linear-gradient(var(--gold),var(--gold)) center/14px 1.5px no-repeat,linear-gradient(var(--gold),var(--gold)) center/1.5px 14px no-repeat;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 22px;color:var(--mist);max-width:40em}
+
+/* ---------- финал: немая сцена ---------- */
+.finale{position:relative;overflow:hidden;padding-block:88px 84px;text-align:center;
+  background:radial-gradient(ellipse 34% 60% at 50% 0,rgba(255,220,150,.10),transparent 75%),var(--night)}
+.beam{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(255,226,170,.17),rgba(255,226,170,.04) 75%,transparent);clip-path:polygon(44% 0,56% 0,82% 100%,18% 100%)}
+.fin-in{position:relative;display:grid;gap:22px;justify-items:center}
+.finale .kicker{justify-content:center}
+.finale .kicker::after{content:"";width:26px;height:1px;background:var(--gold);flex:none}
+.finale h2{font-size:clamp(46px,12.4vw,108px);max-width:11em}
+.finale .lead{color:#cfd5e0}
+.finale .btns{width:100%;max-width:420px;justify-content:center}
+.ways{width:100%;max-width:880px;display:grid;margin-top:10px;border-top:1px solid var(--line)}
+.way{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:color .2s}
+.way small{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mist)}
+.way span{font-weight:600;font-size:17px;text-align:right;overflow-wrap:anywhere}
+.way:hover span{color:var(--lamp)}
+.remark{margin-top:18px;display:grid;gap:8px;max-width:30em}
+.remark blockquote{font:italic 400 19px/1.45 var(--serif);color:var(--paper)}
+.remark figcaption{font-size:14px;color:var(--mist)}
+
+/* ---------- подвал ---------- */
+footer{position:relative;background:var(--night);padding-top:58px}
+footer::before{content:"";position:absolute;inset:0 0 auto;height:42px;
+  background:
+    linear-gradient(var(--velvet-d),var(--velvet)) top/100% 14px no-repeat,
+    radial-gradient(ellipse 50% 100% at 50% 0,var(--velvet) 0 95%,transparent 97%) 0 14px/60px 24px repeat-x,
+    radial-gradient(ellipse 50% 100% at 50% 0,var(--gold) 0 95%,transparent 97%) 0 14px/60px 27px repeat-x}
+.foot-in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 24px;padding-block:20px 40px;color:var(--mist);font-size:14px}
+.fin-word{flex-basis:100%;font:400 34px/1 var(--display);color:var(--paper)}
+footer .back{font-size:16px;font-weight:600;color:var(--paper);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
+
+/* ---------- появление при прокрутке ---------- */
+.reveal{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal:not(.in){opacity:0;transform:translateY(22px)}
+.js .decree.reveal:not(.in){transform:translateY(22px) rotate(.6deg)}
+.js .poster.reveal:not(.in){transform:rotate(-.7deg)}
+
+/* ---------- планшет ---------- */
+@media (min-width:700px){
+  .programme{padding:44px 44px 30px}
+  .roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}
+  .act{padding:44px 44px 36px}
+  .act-head{padding-right:150px}
+  .stamp2{width:136px;top:26px;right:34px}
+  .decree{padding:44px 40px 140px}
+  .gogol .l2{display:block}
+  .tickets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tickets > li:first-child{grid-column:1 / -1}
+  .ways{grid-template-columns:repeat(3,minmax(0,1fr));border-top:0}
+  .way{flex-direction:column;align-items:center;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .way + .way{border-left:1px solid var(--line)}
+  .way span{text-align:center}
+}
+
+/* ---------- десктоп ---------- */
+@media (min-width:960px){
+  .sec{padding-block:116px}
+  .sec-head.split{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:end;gap:56px}
+  .stage{padding-block:110px 120px}
+  .valance{height:66px;background-size:100% 24px,100% 24px,96px 36px,96px 39px;background-position:0 0,0 0,0 24px,0 24px}
+  .stage-grid{grid-template-columns:minmax(0,500px) minmax(0,430px);justify-content:center;align-items:center;gap:64px;justify-items:stretch}
+  .poster{padding:40px 36px 32px}
+  .stage-copy{gap:26px}
+  .road{height:170px}
+  .gogol{margin-top:88px;padding-left:8%}
+  .gogol blockquote{font-size:clamp(56px,6vw,78px);max-width:none}
+  .gogol figcaption{padding-left:4px}
+  .gogol .qo{margin-left:-.55em}
+  .get-grid h2,.act-wrap h2{font-size:clamp(44px,4.6vw,62px)}
+  .acts{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:64px}
+  .acts li{grid-template-columns:1fr;align-content:start;padding:0 26px 6px;border:0;border-left:1px solid var(--line)}
+  .acts li:last-child{border-bottom:0;border-right:1px solid var(--line)}
+  .roman{grid-row:auto;text-align:left;font-size:132px;margin-bottom:26px}
+  .act-no{margin-top:0}
+  .get-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:start}
+  .get-grid .sec-head{position:sticky;top:110px}
+  .troupe{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+  .troupe .actor{padding:0 48px}
+  .troupe .actor:first-child{padding-left:0;border-right:1px solid var(--line)}
+  .troupe .orn{display:none}
+  .act-wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:64px;align-items:start}
+  .act-wrap .sec-head{position:sticky;top:110px}
+  .act{margin-top:0}
+  .tickets{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tickets > li:first-child{grid-column:auto}
+  .tickets > li:first-child{transform:translateY(-12px)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .curtain{display:none}
+  .reveal,.act.stamped,.act.stamped .stamp2{transition:none;animation:none}
+  .js .reveal:not(.in){opacity:1;transform:none}
+}
+.call3{list-style:none;margin:6px 0 4px;padding:0;display:grid;gap:10px;width:100%;max-width:520px;text-align:left}
+.call3 li{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(13,22,40,.55)}
+.call3 b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--wax);color:var(--paper-2);font:700 16px/1 var(--sans)}
+.call3 span{color:#e3e7ee;font-size:16px;line-height:1.35}
+.tpl{width:100%;max-width:520px;margin-top:18px;padding:16px 18px;border:1px dashed rgba(198,161,91,.55);border-radius:12px;text-align:left}
+.tpl-h{margin:0 0 6px;font:600 12px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.tpl-t{margin:0 0 12px;color:#e3e7ee;font-size:16px;line-height:1.5}
+.tpl-b{font:600 15px/1 var(--sans);padding:12px 16px;min-height:44px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--lamp);cursor:pointer}
+.tpl-b:active{transform:translateY(1px)}
+.way[hidden]{display:none}
+.plain{margin:0 0 12px;font-weight:600;font-size:clamp(18px,2.4vw,21px);line-height:1.4;color:var(--paper)}
+.maxnote{margin:2px 0 6px;color:#cfd5e0;font-size:16px}
+.maxnote[hidden]{display:none}
+</style>
+</head>
+<body>
+
+<!-- общие заготовки для SVG -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="folds" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="26" y2="0" spreadMethod="repeat">
+      <stop offset="0" stop-color="#3e0b14"/>
+      <stop offset=".35" stop-color="#64131f"/>
+      <stop offset=".55" stop-color="#86202f"/>
+      <stop offset=".78" stop-color="#64131f"/>
+      <stop offset="1" stop-color="#3e0b14"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".45"/>
+    </linearGradient>
+    <radialGradient id="waxg" cx="38%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#bf3846"/>
+      <stop offset=".55" stop-color="#8f1d2c"/>
+      <stop offset="1" stop-color="#5a0e19"/>
+    </radialGradient>
+    <filter id="wobble" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="9"/>
+    </filter>
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="2" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.4" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in"/>
+    </filter>
+    <symbol id="mask" viewBox="0 0 64 32">
+      <path d="M4 7C14 1 26 3 32 9C38 3 50 1 60 7C63 18 56 28 46 28C38 28 35 22 32 22C29 22 26 28 18 28C8 28 1 18 4 7Z"/>
+      <ellipse cx="18" cy="15" rx="6.5" ry="4"/>
+      <ellipse cx="46" cy="15" rx="6.5" ry="4"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- УБРАТЬ при переезде на боевой домен: кнопка «для своих» -->
+<a class="own" href="../revizor-8m8k4zpzgi/dlya-svoih/" rel="nofollow">Для своих: опрос и запуск сайта →</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#top" aria-label="Ре:Визор&nbsp;— в начало"><svg viewBox="0 0 64 32" aria-hidden="true"><use href="#mask"/></svg><span>Ре<b>:</b>Визор</span></a>
+    <nav class="top-nav" aria-label="Навигация">
+      <a class="btn btn-wax" href="#contact">Вызвать ревизора</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<p class="intro">Позвоним вашим менеджерам как обычный клиент и покажем, где теряются сделки.</p>
+
+<!-- СЦЕНА: афиша -->
+<section class="stage" aria-labelledby="h1">
+  <div class="valance" aria-hidden="true"></div>
+  <div class="drape drape-l" aria-hidden="true"><svg viewBox="0 0 100 1000" preserveAspectRatio="none"><path d="M0 0H100C96 250 54 470 30 555C48 700 66 880 74 1000H0Z" fill="url(#folds)"/><path d="M0 0H100C96 250 54 470 30 555C48 700 66 880 74 1000H0Z" fill="url(#shade)"/></svg></div>
+  <div class="drape drape-r" aria-hidden="true"><svg viewBox="0 0 100 1000" preserveAspectRatio="none"><path d="M0 0H100C96 250 54 470 30 555C48 700 66 880 74 1000H0Z" fill="url(#folds)"/><path d="M0 0H100C96 250 54 470 30 555C48 700 66 880 74 1000H0Z" fill="url(#shade)"/></svg></div>
+  <div class="curtain" aria-hidden="true"><i></i><i></i></div>
+
+  <div class="wrap stage-grid">
+    <article class="poster" aria-label="Афиша">
+      <p class="p-top">Тайная проверка воронки продаж</p>
+      <h1 id="h1">
+        <span class="p-pre">К вам едет</span>
+        <span class="p-title">Ре<b>:</b>Визор</span>
+        <span class="p-incog"><span>инкогнито</span></span>
+      </h1>
+      <p class="p-genre">Комедия в четырёх действиях</p>
+      <div class="cast">
+        <p class="cast-h">Действующие лица</p>
+        <dl>
+          <div><dt>Собственник</dt><dd>вы</dd></div>
+          <div><dt>Менеджеры</dt><dd>ничего не знают</dd></div>
+          <div><dt>Ревизор</dt><dd>под видом клиента</dd></div>
+        </dl>
+      </div>
+      <p class="p-free"><b>Три находки&nbsp;— бесплатно</b><span>Первые два действия&nbsp;— без договора и предоплаты.</span></p>
+      <p class="p-censor">Дозволено собственником · менеджерам не показывать</p>
+    </article>
+
+    <div class="stage-copy">
+      <p class="plain">Позвоним вашим менеджерам как обычный клиент и покажем, где теряются сделки.</p>
+      <p class="say">Ваши менеджеры его не&nbsp;узнают.</p>
+      <p class="lead">Проходим путь клиента: сайт, заявка, звонок, мессенджеры, почта. Всё записываем.</p>
+      <div class="btns">
+        <a class="btn btn-wax" href="#contact">Вызвать ревизора</a>
+        <a class="btn btn-line" href="#sample">Пример разбора</a>
+      </div>
+      <ul class="ticks">
+        <li>Три находки бесплатно</li>
+        <li>Каждый разговор записан</li>
+        <li>От вас 15 минут на созвон, доступы не нужны</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footlights" aria-hidden="true"></div>
+</section>
+
+<!-- ГДЕ ТЕРЯЮТСЯ КЛИЕНТЫ -->
+<section class="sec" id="pain">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div>
+        <p class="kicker">Где теряются клиенты</p>
+        <h2>Заявки есть. Продаж меньше, чем должно быть.</h2>
+      </div>
+      <p class="lead">Реклама свою работу сделала: клиент дошёл до вас. Дальше его потеряли, и он молча ушёл к тому, кто ответил первым. Изнутри этого не видно: звонки менеджеров редко кто слушает, и все уверены, что работают хорошо.</p>
+    </div>
+
+    <article class="programme reveal">
+      <header class="pg-head">
+        <p class="pg-top">Что находим чаще всего</p>
+        <h3 class="pg-title">Восемь мест, где теряется клиент</h3>
+      </header>
+      <ol class="roles">
+        <li><div class="role-line"><span class="role-name">Форма уходит в никуда</span><i></i><span class="role-ch">сайт</span></div><p>Заявки не приходят или приходят на почту, которую давно никто не открывает.</p></li>
+        <li><div class="role-line"><span class="role-name">Перезвонили через день</span><i></i><span class="role-ch">заявка</span></div><p>За это время клиент уже купил у соседа. Он оставлял заявку в три места, а не только к вам.</p></li>
+        <li><div class="role-line"><span class="role-name">Сразу прайс, ни одного вопроса</span><i></i><span class="role-ch">звонок</span></div><p>Менеджер не спросил, что нужно человеку. Назвал цифры без объяснений, и клиент ушёл «подумать».</p></li>
+        <li><div class="role-line"><span class="role-name">«Дорого», и менеджер сдался</span><i></i><span class="role-ch">возражение</span></div><p>Вместо разговора о пользе менеджер даёт скидку или говорит «ну, как решите». Деньги остались у клиента.</p></li>
+        <li><div class="role-line"><span class="role-name">«Прочитано», и тишина</span><i></i><span class="role-ch">мессенджер</span></div><p>Сообщение увидели, ответить забыли. Клиент запомнил именно это.</p></li>
+        <li><div class="role-line"><span class="role-name">Обещали и не прислали</span><i></i><span class="role-ch">почта</span></div><p>Расчёт, предложение, материалы «вышлю сегодня». Не выслали. Фирма нарушила первое же обещание.</p></li>
+        <li><div class="role-line"><span class="role-name">Читает по бумажке</span><i></i><span class="role-ch">звонок</span></div><p>Менеджер читает текст. Клиент это слышит, вежливо говорит «спасибо» и больше не берёт трубку.</p></li>
+        <li><div class="role-line"><span class="role-name">«Подумаю», и забыли</span><i></i><span class="role-ch">повторный контакт</span></div><p>Клиент взял паузу, и ему больше никто не позвонил. В CRM это записано как «не дозвонились».</p></li>
+      </ol>
+    </article>
+
+    <p class="sum-line">Узнали себя хотя бы в одном пункте? Значит, проверка вам нужна.</p>
+  </div>
+</section>
+
+<!-- КАК РАБОТАЕМ: четыре действия -->
+<section class="sec alt" id="how">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div>
+        <p class="kicker">Как работаем</p>
+        <h2>Проверка в четырёх действиях</h2>
+      </div>
+      <p class="lead">О проверке знает только собственник. Менеджеры работают как обычно, в этом весь смысл.</p>
+    </div>
+    <ol class="acts">
+      <li class="reveal">
+        <span class="roman" aria-hidden="true">I</span>
+        <p class="act-no"><svg viewBox="0 0 64 32" aria-hidden="true"><use href="#mask"/></svg>Действие первое</p>
+        <h3>Проверка инкогнито</h3>
+        <p class="txt">Звоним, пишем в мессенджеры, оставляем заявку на сайте: днём, вечером и в выходной. Каждый разговор и каждая переписка сохраняются.</p>
+      </li>
+      <li class="reveal">
+        <span class="roman" aria-hidden="true">II</span>
+        <p class="act-no"><svg viewBox="0 0 64 34" aria-hidden="true"><circle cx="14" cy="20" r="10"/><circle cx="38" cy="20" r="10"/><path d="M24 19Q26 14 28 19M48 17 61 3"/></svg>Действие второе</p>
+        <h3>Три находки <span class="tag">бесплатно</span></h3>
+        <p class="txt">Показываем собственнику три места, где теряются клиенты. С записями и скриншотами.</p>
+      </li>
+      <li class="reveal">
+        <span class="roman" aria-hidden="true">III</span>
+        <p class="act-no"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M58 2C44 6 30 18 22 34C34 28 48 18 58 2Z"/><path d="M22 34 16 39M30 26 44 12"/><path d="M4 38H40"/></svg>Действие третье</p>
+        <h3>Полный разбор</h3>
+        <p class="txt">По договору. Весь путь клиента и готовые фразы, с которыми справится даже слабый менеджер.</p>
+      </li>
+      <li class="reveal">
+        <span class="roman" aria-hidden="true">IV</span>
+        <p class="act-no"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M20 2H44M20 38H44"/><path d="M23 2C23 14 32 17 32 20C32 23 23 26 23 38M41 2C41 14 32 17 32 20C32 23 41 26 41 38"/><path d="M27 35H37L32 29Z"/></svg>Действие четвёртое</p>
+        <h3>Замер «было / стало»</h3>
+        <p class="txt">Через 2–4 недели проходим путь клиента заново и сравниваем: как быстро ответили, задали ли вопросы, назначили ли следующий шаг. Цифры продаж сверим, если вы ими поделитесь.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ЧТО ПОЛУЧИТЕ: предписание -->
+<section class="sec" id="get">
+  <div class="wrap get-grid">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Что получите</p>
+        <h2>К каждой находке&nbsp;— запись звонка и готовая фраза для менеджера</h2>
+      </div>
+      <p class="lead">Спорить с записью звонка сложно. А фразу менеджер может сказать уже завтра.</p>
+    </div>
+
+    <article class="decree reveal" aria-label="Предписание: что получает собственник">
+      <p class="d-form">Ре:Визор · форма 001</p>
+      <h3 class="d-title">Предписание</h3>
+      <p class="d-sub">По итогам проверки собственнику выдать:</p>
+      <ol class="d-list">
+        <li><div><b>Записи и расшифровки</b><span>Звонки, переписки, скриншоты. Ваша фирма глазами клиента.</span></div></li>
+        <li><div><b>Карта утечек</b><span>Где по пути от заявки до оплаты теряется клиент и почему.</span></div></li>
+        <li><div><b>Живые фразы для менеджеров</b><span>Под ваш товар и ваших клиентов. К каждой фразе короткое объяснение, почему она работает.</span></div></li>
+        <li><div><b>Короткий регламент</b><span>Для менеджеров. Такой, который реально прочитают.</span></div></li>
+        <li><div><b>Замер «было / стало»</b><span>Повторная проверка через 2–4 недели. Видно, что изменилось и что ещё стоит поправить.</span></div></li>
+        <li><div><b>Если дело не в людях</b><span>Бывает, что клиентов теряет сайт, реклама или CRM. Тогда скажем прямо и подскажем, к кому идти. Лишнего не продаём.</span></div></li>
+      </ol>
+      <div class="d-sign"><span>Ревизор</span><i data-c="name">Имя Фамилия</i></div>
+      <svg class="seal" viewBox="0 0 120 140" aria-hidden="true">
+        <path d="M46 84 34 138 46 128 55 139 60 88Z" fill="#64131f"/>
+        <path d="M74 84 86 138 74 128 65 139 60 88Z" fill="#7a1826"/>
+        <circle cx="60" cy="58" r="45" fill="url(#waxg)" filter="url(#wobble)"/>
+        <circle cx="60" cy="58" r="31" fill="none" stroke="#5a0e19" stroke-width="2.5" opacity=".75"/>
+        <circle cx="60" cy="57" r="31" fill="none" stroke="#d9606b" stroke-width="1" opacity=".5"/>
+        <text x="60" y="69" text-anchor="middle" font-family="Oranienbaum, Georgia, serif" font-size="30" fill="#d9606b" opacity=".55">Р:В</text>
+        <text x="60.8" y="70" text-anchor="middle" font-family="Oranienbaum, Georgia, serif" font-size="30" fill="#4d0b15" opacity=".8">Р:В</text>
+      </svg>
+    </article>
+  </div>
+</section>
+
+<!-- КТО МЫ -->
+<section class="sec alt" id="team">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div>
+        <p class="kicker">Кто мы</p>
+        <h2>Двое. Один в полях, второй в тылу.</h2>
+      </div>
+      <p class="lead">Маленькая контора. Зато с вами говорит тот, кто сам звонил вашим менеджерам.</p>
+    </div>
+    <div class="troupe">
+      <article class="actor reveal">
+        <div class="cameo" aria-hidden="true"><svg viewBox="0 0 64 32"><use href="#mask"/></svg></div>
+        <p class="actor-role">В полях · инкогнито</p>
+        <h3 data-c="name">Имя Фамилия</h3>
+        <p class="bio">Переговорщик. Выходит прямо на собственников. Ходит тайным покупателем и читает людей по паузе и интонации. Разбирает воронку и превращает находки в живые фразы, которые менеджер может сказать уже завтра. <span data-c="opyt"></span></p>
+      </article>
+      <div class="orn" aria-hidden="true"><i></i></div>
+      <article class="actor reveal">
+        <div class="cameo" aria-hidden="true"><svg viewBox="0 0 64 48"><path d="M6 42C6 20 18 8 32 8C46 8 58 20 58 42Z"/><path d="M16 42C16 28 23 20 32 20C41 20 48 28 48 42"/><path d="M32 8V20M14 18 22 25M50 18 42 25"/><path d="M2 42H62"/><path d="M26 42V36H38V42"/></svg></div>
+        <p class="actor-role">В тылу · записи и отчёты</p>
+        <h3>Аналитик</h3>
+        <p class="bio">Технарь. Записи, расшифровки, отчёты, короткие регламенты. Следит, чтобы находки не терялись в переписке, а складывались в понятный документ.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ПРИМЕР: акт проверки -->
+<section class="sec" id="sample">
+  <div class="wrap act-wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Пример разбора</p>
+        <h2>Так выглядят три находки</h2>
+      </div>
+      <p class="lead">Онлайн-школа, название убрано. Три места, где клиент ушёл, так и не дойдя до оплаты.</p>
+    </div>
+
+    <article class="act" id="act">
+      <svg class="stamp2" viewBox="0 0 200 110" aria-label="Штамп: пример" role="img">
+        <g filter="url(#ink)">
+          <rect x="6" y="10" width="188" height="90" rx="8" fill="none" stroke="#8f1d2c" stroke-width="6"/>
+          <rect x="17" y="21" width="166" height="68" rx="4" fill="none" stroke="#8f1d2c" stroke-width="1.8"/>
+          <text x="100" y="66" text-anchor="middle" fill="#8f1d2c" font-family="Golos Text, Arial, sans-serif" font-weight="600" font-size="30" letter-spacing="5">ПРИМЕР</text>
+          <text x="100" y="83" text-anchor="middle" fill="#8f1d2c" font-family="Golos Text, Arial, sans-serif" font-weight="600" font-size="10" letter-spacing="2.5">ОБЕЗЛИЧЕНО</text>
+        </g>
+      </svg>
+      <header class="act-head">
+        <h3 class="act-title">Акт проверки</h3>
+        <p class="act-meta"><span><b>Объект:</b> онлайн-школа</span><span><b>Способ:</b> инкогнито</span></p>
+      </header>
+
+      <section class="find">
+        <span class="no">Находка № 1 · Сайт</span>
+        <h3>Сайт не открывается с VPN</h3>
+        <p>С включённым VPN страница не грузится. Многие сидят с ним постоянно. Человек видит пустой экран и уходит. В статистике сайта его нет вообще, будто и не приходил.</p>
+        <div class="fix"><b>Что делать:</b> проверить хостинг и защиту от ботов, открыть доступ. Раз в неделю заходить на сайт с VPN.</div>
+      </section>
+
+      <section class="find">
+        <span class="no">Находка № 2 · Почта</span>
+        <h3>Обещанный PDF так и не пришёл</h3>
+        <p>Оставили почту ради бесплатного материала. Его не выдали ни сразу, ни через день. Школа не выполнила первое же обещание. С таким началом курс за большие деньги не покупают.</p>
+        <div class="fix"><b>Что делать:</b> автовыдача сразу после заявки, письмо со ссылкой и проверка цепочки раз в неделю.</div>
+      </section>
+
+      <section class="find">
+        <span class="no">Находка № 3 · Звонок</span>
+        <h3>С первой фразы предлагают дорогой курс</h3>
+        <p>Человек пришёл за бесплатным PDF. Менеджер с порога предлагает флагманский курс. Ни одного вопроса: кто он, зачем пришёл, что ему нужно.</p>
+        <p class="now">Сейчас менеджер говорит: «Не хотите сразу купить наш основной курс?»</p>
+        <div class="fix"><b>Как сказать иначе:</b>
+          <span class="line"><span class="who">Менеджер</span> <span class="rem">(спокойно)</span>. Здравствуйте! Вы брали у нас материал, получилось открыть? Подскажите, вы сейчас для себя смотрите или под конкретную задачу?</span>
+        </div>
+      </section>
+
+      <p class="act-foot">Это три находки из найденных. В полном разборе покажем все остальные.</p>
+      <p class="act-foot">Пример обезличен. Цифр о продажах тут нет: они появляются после повторного замера и только по вашим данным.</p>
+    </article>
+  </div>
+</section>
+
+<!-- УСЛОВИЯ -->
+<section class="sec alt" id="plans">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div>
+        <p class="kicker">Условия</p>
+        <h2>Сначала польза. Потом договор.</h2>
+      </div>
+      <p class="lead">Цену полного разбора называем после бесплатного: когда видно, сколько каналов и сколько работы.</p>
+    </div>
+    <ul class="tickets">
+      <li class="reveal">
+        <div class="ticket hot">
+          <div class="stub"><b>Шаг 1</b></div>
+          <div class="t-body">
+            <h3>Бесплатный разбор</h3>
+            <p class="t-txt">Проходим путь клиента инкогнито и показываем три главные утечки. С записями. Без договора и предоплаты.</p>
+            <p class="t-price">3 находки&nbsp;— бесплатно</p>
+          </div>
+        </div>
+      </li>
+      <li class="reveal">
+        <div class="ticket">
+          <div class="stub"><b>Шаг 2</b></div>
+          <div class="t-body">
+            <h3>Полный разбор</h3>
+            <p class="t-txt">Весь путь клиента, все каналы. Готовые фразы, короткий регламент. Повторный замер через 2–4 недели.</p>
+            <p class="t-price">По договору</p>
+          </div>
+        </div>
+      </li>
+      <li class="reveal">
+        <div class="ticket">
+          <div class="stub"><b>Шаг 3</b></div>
+          <div class="t-body">
+            <h3>Сопровождение</h3>
+            <p class="t-txt">Раз в неделю слушаем звонки ваших менеджеров и правим фразы, пока они не войдут в привычку.</p>
+            <p class="t-price">По договорённости</p>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <div class="beta">
+      <span class="lampdot" aria-hidden="true"></span>
+      <p><b>Мы только открылись.</b> Первые проверки берём на особых условиях: нам нужны кейсы, вам нужны клиенты.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ВОПРОСЫ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Вопросы</p>
+        <h2>Что обычно спрашивают</h2>
+      </div>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Что нужно от нас?</summary>
+        <p>15 минут на созвон: чем занимается фирма, куда приходят заявки, сколько менеджеров. Доступы, пароли и встречи с отделом не нужны. Менеджерам ничего не говорите.</p>
+      </details>
+      <details>
+        <summary>Менеджеры узнают, что их проверяют?</summary>
+        <p>Нет. О проверке знает только собственник. Если предупредить отдел, он неделю будет работать идеально, и вы не увидите ничего полезного.</p>
+      </details>
+      <details>
+        <summary>Зачем вам делать три находки бесплатно?</summary>
+        <p>Так вы сами увидите, стоит ли с нами работать. Не понравится, три исправления останутся у вас. Захотите увидеть остальное и проверить результат повторным замером, продолжим по договору.</p>
+      </details>
+      <details>
+        <summary>Нам подходит?</summary>
+        <p>Да, если у вас есть менеджеры по продажам, поток заявок и бюджет на развитие. Лучше всего подходит дилерам, сервисным и оптовым фирмам. Частникам и тем, кто только запускается, пока рано: проверять нечего.</p>
+      </details>
+      <details>
+        <summary>У нас уже есть отчёты по заявкам. Зачем проверка?</summary>
+        <p>Отчёт показывает, что заявка закрыта. Проверка показывает, что услышал клиент, сколько ждал и в какой момент решил уйти.</p>
+      </details>
+      <details>
+        <summary>Сколько длится проверка?</summary>
+        <p>Срок назовём на созвоне: он зависит от числа каналов и от того, как быстро отвечают вашим клиентам. Если не ответят совсем, это уже находка.</p>
+      </details>
+      <details>
+        <summary>Что с записями и конфиденциальностью?</summary>
+        <p>Проверку заказывает собственник, и записи получает только он. Мы их не публикуем и не показываем другим. До начала работ можем подписать соглашение о неразглашении. Храним у себя, по вашему запросу удаляем. В примеры попадает только суть без названий, как в примере выше.</p>
+      </details>
+      <details>
+        <summary>Сколько стоит полный разбор?</summary>
+        <p>Зависит от того, сколько у вас каналов и менеджеров. Цену называем после трёх бесплатных находок, когда виден объём работы.</p>
+      </details>
+      <details>
+        <summary>Вы сделаете нам сайт или CRM?</summary>
+        <p>Нет. Мы про людей и разговоры с клиентом. Если разбор покажет, что дело в сайте или CRM, скажем прямо и подскажем, к кому идти.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- СВЯЗАТЬСЯ -->
+<section class="finale" id="contact">
+  <div class="beam" aria-hidden="true"></div>
+  <div class="wrap fin-in">
+    <p class="kicker">Связаться</p>
+    <h2>Ревизор готов выехать. Нужен адрес.</h2>
+    <p class="lead">Позвоните или напишите, чем занимается фирма и куда приходят заявки. Остальное&nbsp;— наша работа.</p>
+    <ol class="call3">
+      <li><b>1</b><span>Вы звоните или пишете</span></li>
+      <li><b>2</b><span>Короткий созвон, минут 15</span></li>
+      <li><b>3</b><span>Затем три находки с записями</span></li>
+    </ol>
+    <div class="btns">
+      <a class="btn btn-wax" data-l="phone" href="tel:+70000000000">Позвонить ревизору</a>
+    </div>
+    <p class="maxnote" data-l2="max">Можно просто написать в MAX, ответим в течение дня.</p>
+    <div class="ways">
+      <a class="way" data-l="phone" href="tel:+70000000000"><small>Телефон</small><span data-c="phone">+7 (000) 000-00-00</span></a>
+      <a class="way" data-l="max" href="#" target="_blank" rel="noopener"><small>MAX</small><span>Написать</span></a>
+      <a class="way" data-l="tg" href="#" target="_blank" rel="noopener"><small>Telegram</small><span>Написать</span></a>
+      <a class="way" data-l="email" href="mailto:mail@example.com"><small>Почта</small><span data-c="email">mail@example.com</span></a>
+    </div>
+    <div class="tpl">
+      <p class="tpl-h">Что написать, чтобы не думать</p>
+      <p class="tpl-t" id="tpl">Здравствуйте! Хочу проверку. Чем занимаемся: … Куда приходят заявки: сайт / телефон / мессенджеры.</p>
+      <button class="tpl-b" type="button" id="tplb">Скопировать текст</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <p class="fin-word">Занавес.</p>
+    <span>Ре<span class="c">:</span>Визор · тайная проверка воронок продаж</span>
+    <span data-c="legal">2026</span>
+  </div>
+</footer>
+
+<script>
+/* ===== КОНТАКТЫ РЕВИЗОРА — ВПИСАТЬ ЗДЕСЬ, БОЛЬШЕ НИГДЕ =====
+   Пусто ('')  — на странице остаётся заглушка.
+   'нет'       — кнопка этого канала прячется.                 */
+var REVIZOR = {
+  name:  '',   // Имя Фамилия, как его зовут директора
+  opyt:  '',   // 1–2 фразы об опыте в продажах, по желанию
+  phone: '',   // телефон, например +7 999 123-45-67
+  max:   '',   // ссылка на профиль в MAX, вида https://max.ru/u/...
+  tg:    '',   // ник в Telegram без @
+  email: '',   // почта
+  legal: ''    // для подвала: «ИП Фамилия И. О., ИНН …» или «Самозанятый, ИНН …»
+};
+</script>
+<script>
+(function(){
+  var C = window.REVIZOR || {};
+  function v(k){ return (C[k] || '').trim(); }
+  [].forEach.call(document.querySelectorAll('[data-c]'), function(el){
+    var k = el.getAttribute('data-c'), x = v(k);
+    if (x && x !== 'нет') el.textContent = (k === 'legal') ? '2026 · ' + x : x;
+  });
+  var href = {
+    phone: function(x){ return 'tel:' + x.replace(/[^+\d]/g, ''); },
+    max:   function(x){ return x; },
+    tg:    function(x){ return 'https://t.me/' + x.replace(/^@/, ''); },
+    email: function(x){ return 'mailto:' + x; }
+  };
+  [].forEach.call(document.querySelectorAll('[data-l]'), function(el){
+    var k = el.getAttribute('data-l'), x = v(k);
+    if (x === 'нет') { el.hidden = true; return; }
+    if (x) el.setAttribute('href', href[k](x));
+  });
+  if (v('max') === 'нет') [].forEach.call(document.querySelectorAll('[data-l2=max]'), function(el){ el.hidden = true; });
+  var b = document.getElementById('tplb'), t = document.getElementById('tpl');
+  if (b && t) b.addEventListener('click', function(){
+    var txt = t.textContent;
+    var ok = function(){ b.textContent = 'Скопировано'; setTimeout(function(){ b.textContent = 'Скопировать текст'; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, function(){});
+    else { var a = document.createElement('textarea'); a.value = txt; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch(e){} a.remove(); }
+  });
+})();
+</script>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+
+  // появление блоков
+  var els = [].slice.call(document.querySelectorAll('.reveal'));
+  if (reduce || !hasIO) {
+    els.forEach(function(e){ e.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {rootMargin:'0px 0px -6% 0px', threshold:.08});
+    els.forEach(function(e){ io.observe(e); });
+  }
+
+  // штамп падает на акт
+  var act = document.getElementById('act');
+  if (act) {
+    if (reduce || !hasIO) { act.classList.add('stamped'); }
+    else {
+      var head = act.querySelector('.act-head');
+      var so = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if (en.isIntersecting){ act.classList.add('stamped'); so.disconnect(); } });
+      }, {threshold:.9});
+      so.observe(head);
+    }
+  }
+
+  // карета едет вместе с прокруткой
+  var road = document.getElementById('road');
+  if (road && !reduce) {
+    var car = road.querySelector('.carriage'), firm = road.querySelector('.firm');
+    var posts = [].slice.call(road.querySelectorAll('.verst'));
+    var ticking = false;
+    road.classList.add('live');
+    var upd = function(){
+      ticking = false;
+      var r = road.getBoundingClientRect(), vh = window.innerHeight || document.documentElement.clientHeight;
+      if (r.bottom < -60 || r.top > vh + 60) return;
+      var p = (vh - r.top) / (vh + r.height);
+      p = Math.max(0, Math.min(1, (p - .1) / .62));
+      var cw = car.getBoundingClientRect().width;
+      var stop = firm.offsetLeft - cw - 6;
+      var x = -cw + p * (stop + cw);
+      car.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
+      road.style.setProperty('--rot', (p * 1080).toFixed(1) + 'deg');
+      var front = x + cw * .92;
+      posts.forEach(function(el){ el.classList.toggle('on', front > el.offsetLeft); });
+    };
+    var req = function(){ if (!ticking){ ticking = true; requestAnimationFrame(upd); } };
+    window.addEventListener('scroll', req, {passive:true});
+    window.addEventListener('resize', req);
+    upd();
+  }
+})();
+</script>
+</body>
+</html>

@@ -21,6 +21,7 @@ header{padding:26px 0 10px}
 .q h2{margin:0 0 4px;font:600 19px/1.35 system-ui,sans-serif}
 .q h2 span{color:var(--gold)}
 .hint{margin:0 0 10px;color:var(--mist);font-size:15px}
+.hint a{color:var(--gold)}
 .opts{display:grid;gap:8px}
 .opt input{position:absolute;opacity:0;pointer-events:none}
 .opt span{display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--night-3);cursor:pointer;user-select:none}
@@ -149,15 +150,25 @@ pre{white-space:pre-wrap;word-break:break-word;margin:0 0 14px;padding:12px;bord
   </div>
 </div>
 
+<div class="q" data-q="10" data-t="Вид сайта">
+  <h2><span>10.</span> Какой вид сайта тебе ближе?</h2>
+  <p class="hint">Сайт есть в двух видах: <a href="../revizor-8m8k4zpzgi/" target="_blank" rel="noopener">театральный</a> и <a href="../revizor-rl2fywi9k0/" target="_blank" rel="noopener">спокойный</a> (то же, но меньше театра). Открой оба, потом тыкни.</p>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="q10" value="а" data-l="театральный"><span>Театральный</span></label>
+    <label class="opt"><input type="radio" name="q10" value="б" data-l="спокойный"><span>Спокойный</span></label>
+    <label class="opt"><input type="radio" name="q10" value="в" data-l="оба годятся"><span>Оба годятся</span></label>
+  </div>
+</div>
+
 <div class="q">
-  <h2><span>10.</span> Что поправить на сайте?</h2>
+  <h2><span>11.</span> Что поправить на сайте?</h2>
   <p class="hint">Что режет глаз, что убрать, что добавить. Свой вариант адреса — тоже сюда.</p>
   <textarea id="f1" maxlength="4000" placeholder="Пиши как есть"></textarea>
   <p class="cnt" id="c1"></p>
 </div>
 
 <div class="q">
-  <h2><span>11.</span> Как ты видишь этот бизнес и свою работу в нём?</h2>
+  <h2><span>12.</span> Как ты видишь этот бизнес и свою работу в нём?</h2>
   <p class="hint">Как будешь заходить к директорам, что тебе в этом нравится, чего опасаешься, чего ждёшь от Техника.</p>
   <textarea id="f2" maxlength="4000" placeholder="Пиши как есть" style="min-height:180px"></textarea>
   <p class="cnt" id="c2"></p>
@@ -195,10 +206,10 @@ pre{white-space:pre-wrap;word-break:break-word;margin:0 0 14px;padding:12px;bord
     });
     var a = f1.value.trim(), b = f2.value.trim();
     if (full) {
-      if (a) lines.push('', '10. Что поправить на сайте:', a);
-      if (b) lines.push('', '11. Как вижу бизнес и свою работу:', b);
+      if (a) lines.push('', '11. Что поправить на сайте:', a);
+      if (b) lines.push('', '12. Как вижу бизнес и свою работу:', b);
     } else if (a || b) {
-      lines.push('', 'Тексты 10–11 — отдельным сообщением (кнопка «Скопировать всё»).');
+      lines.push('', 'Тексты 11–12 — отдельным сообщением (кнопка «Скопировать всё»).');
     }
     return lines.join('\n');
   }
@@ -220,7 +231,7 @@ pre{white-space:pre-wrap;word-break:break-word;margin:0 0 14px;padding:12px;bord
     a.site = f1.value.trim();
     a.biz = f2.value.trim();
     a.text = build(false);
-    a.v = 1;
+    a.v = 2;
     return a;
   }
   var go = document.getElementById('go'), st = document.getElementById('st'), spare = document.getElementById('spare');
