@@ -399,6 +399,9 @@ footer .back{font-size:16px;font-weight:600;color:var(--paper);text-decoration:u
 .tpl-b{font:600 15px/1 var(--sans);padding:12px 16px;min-height:44px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--lamp);cursor:pointer}
 .tpl-b:active{transform:translateY(1px)}
 .way[hidden]{display:none}
+.plain{margin:0 0 12px;font-weight:600;font-size:clamp(18px,2.4vw,21px);line-height:1.4;color:var(--paper)}
+.maxnote{margin:2px 0 6px;color:#cfd5e0;font-size:16px}
+.maxnote[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -479,13 +482,14 @@ footer .back{font-size:16px;font-weight:600;color:var(--paper);text-decoration:u
     </article>
 
     <div class="stage-copy">
+      <p class="plain">Позвоним вашим менеджерам как обычный клиент и покажем, где теряются сделки.</p>
       <p class="say">Ваши менеджеры его не&nbsp;узнают.</p>
-      <p class="lead">Мы приходим к вам как обычный клиент: сайт, заявка, звонок, мессенджеры, почта. Всё записываем и показываем, где клиенты уходят, а менеджеры спотыкаются.</p>
+      <p class="lead">Проходим путь клиента: сайт, заявка, звонок, мессенджеры, почта. Всё записываем.</p>
       <div class="btns">
         <a class="btn btn-wax" href="#contact">Вызвать ревизора</a>
         <a class="btn btn-line" href="#sample">Пример разбора</a>
       </div>
-      <p class="fine">Три находки&nbsp;— бесплатно. С записями, а не на словах.</p>
+      <p class="fine">Три находки бесплатно, с записями. От вас нужно 15 минут на созвон. Доступы и пароли не нужны.</p>
     </div>
   </div>
   <div class="footlights" aria-hidden="true"></div>
@@ -531,7 +535,7 @@ footer .back{font-size:16px;font-weight:600;color:var(--paper);text-decoration:u
         <p class="kicker">Где теряются клиенты</p>
         <h2>Заявки есть. Продаж меньше, чем должно быть.</h2>
       </div>
-      <p class="lead">Чаще всего дело не в рекламе. Клиент дошёл до вас, а дальше его потеряли. Клиент не жалуется&nbsp;— он уходит к тому, кто ответил первым. Изнутри этого не видно: менеджеры уверены, что работают хорошо.</p>
+      <p class="lead">Чаще всего дело не в рекламе. Клиент дошёл до вас, а дальше его потеряли. Клиент не жалуется. Он уходит к тому, кто ответил первым. Изнутри этого не видно: менеджеры уверены, что работают хорошо.</p>
     </div>
 
     <article class="programme reveal">
@@ -543,18 +547,18 @@ footer .back{font-size:16px;font-weight:600;color:var(--paper);text-decoration:u
       <ol class="roles">
         <li><div class="role-line"><span class="role-name">Форма уходит в никуда</span><i></i><span class="role-ch">сайт</span></div><p>Заявки не приходят или приходят на почту, которую давно никто не открывает.</p></li>
         <li><div class="role-line"><span class="role-name">Перезвонили через день</span><i></i><span class="role-ch">заявка</span></div><p>За это время клиент уже купил у соседа. Он оставлял заявку в три места, а не только к вам.</p></li>
-        <li><div class="role-line"><span class="role-name">Сразу прайс, ни одного вопроса</span><i></i><span class="role-ch">звонок</span></div><p>Менеджер не спросил, что нужно человеку. Цифры без контекста&nbsp;— и клиент «подумает».</p></li>
-        <li><div class="role-line"><span class="role-name">«Дорого»&nbsp;— и менеджер сдался</span><i></i><span class="role-ch">возражение</span></div><p>Вместо разговора о ценности&nbsp;— скидка или «ну, как решите». Деньги остались у клиента.</p></li>
-        <li><div class="role-line"><span class="role-name">«Прочитано»&nbsp;— и тишина</span><i></i><span class="role-ch">мессенджер</span></div><p>Сообщение увидели, ответить забыли. Клиент запомнил именно это.</p></li>
-        <li><div class="role-line"><span class="role-name">Обещали&nbsp;— не прислали</span><i></i><span class="role-ch">почта</span></div><p>КП, расчёт, материалы «вышлю сегодня». Не выслали. Первое обещание фирмы&nbsp;— и уже нарушено.</p></li>
-        <li><div class="role-line"><span class="role-name">Скрипт с бумажки</span><i></i><span class="role-ch">звонок</span></div><p>Менеджер читает текст. Клиент это слышит, вежливо говорит «спасибо» и больше не берёт трубку.</p></li>
-        <li><div class="role-line"><span class="role-name">«Подумаю»&nbsp;— и забыли</span><i></i><span class="role-ch">повторный контакт</span></div><p>Клиент взял паузу, и ему больше никто не позвонил. В CRM это записано как «не дозвонились».</p></li>
+        <li><div class="role-line"><span class="role-name">Сразу прайс, ни одного вопроса</span><i></i><span class="role-ch">звонок</span></div><p>Менеджер не спросил, что нужно человеку. Назвал цифры без объяснений, и клиент ушёл «подумать».</p></li>
+        <li><div class="role-line"><span class="role-name">«Дорого», и менеджер сдался</span><i></i><span class="role-ch">возражение</span></div><p>Вместо разговора о пользе менеджер даёт скидку или говорит «ну, как решите». Деньги остались у клиента.</p></li>
+        <li><div class="role-line"><span class="role-name">«Прочитано», и тишина</span><i></i><span class="role-ch">мессенджер</span></div><p>Сообщение увидели, ответить забыли. Клиент запомнил именно это.</p></li>
+        <li><div class="role-line"><span class="role-name">Обещали и не прислали</span><i></i><span class="role-ch">почта</span></div><p>Расчёт, предложение, материалы «вышлю сегодня». Не выслали. Фирма нарушила первое же обещание.</p></li>
+        <li><div class="role-line"><span class="role-name">Читает по бумажке</span><i></i><span class="role-ch">звонок</span></div><p>Менеджер читает текст. Клиент это слышит, вежливо говорит «спасибо» и больше не берёт трубку.</p></li>
+        <li><div class="role-line"><span class="role-name">«Подумаю», и забыли</span><i></i><span class="role-ch">повторный контакт</span></div><p>Клиент взял паузу, и ему больше никто не позвонил. В CRM это записано как «не дозвонились».</p></li>
       </ol>
     </article>
 
     <figure class="gogol">
       <blockquote><span class="q qo">«</span>Чему смеётесь? <span class="l2">Над собою смеётесь!<span class="q">»</span></span></blockquote>
-      <figcaption><cite>Городничий, действие пятое</cite><span>Гоголь знал. Узнать себя в программке&nbsp;— нормально. Ненормально&nbsp;— не проверять.</span></figcaption>
+      <figcaption><cite>Городничий, действие пятое</cite><span>Узнали себя в программке? Значит, проверка вам нужна.</span></figcaption>
     </figure>
   </div>
 </section>
@@ -567,7 +571,7 @@ footer .back{font-size:16px;font-weight:600;color:var(--paper);text-decoration:u
         <p class="kicker">Как работаем</p>
         <h2>Комедия в четырёх действиях</h2>
       </div>
-      <p class="lead">О проверке знает только собственник. Менеджеры работают как обычно&nbsp;— в этом весь смысл.</p>
+      <p class="lead">О проверке знает только собственник. Менеджеры работают как обычно, в этом весь смысл.</p>
     </div>
     <ol class="acts">
       <li class="reveal">
@@ -586,13 +590,13 @@ footer .back{font-size:16px;font-weight:600;color:var(--paper);text-decoration:u
         <span class="roman" aria-hidden="true">III</span>
         <p class="act-no"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M58 2C44 6 30 18 22 34C34 28 48 18 58 2Z"/><path d="M22 34 16 39M30 26 44 12"/><path d="M4 38H40"/></svg>Действие третье</p>
         <h3>Полный разбор</h3>
-        <p class="txt">По договору. Вся воронка, плюс готовые фразы и скрипты, которые вытянет даже слабый менеджер.</p>
+        <p class="txt">По договору. Весь путь клиента и готовые фразы, с которыми справится даже слабый менеджер.</p>
       </li>
       <li class="reveal">
         <span class="roman" aria-hidden="true">IV</span>
         <p class="act-no"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M20 2H44M20 38H44"/><path d="M23 2C23 14 32 17 32 20C32 23 23 26 23 38M41 2C41 14 32 17 32 20C32 23 41 26 41 38"/><path d="M27 35H37L32 29Z"/></svg>Действие четвёртое</p>
         <h3>Замер «было / стало»</h3>
-        <p class="txt">Через 2–4 недели проходим воронку заново и сравниваем конверсию до и после.</p>
+        <p class="txt">Через 2–4 недели проходим путь клиента заново и сравниваем, сколько заявок дошло до оплаты до и после.</p>
       </li>
     </ol>
   </div>
@@ -604,9 +608,9 @@ footer .back{font-size:16px;font-weight:600;color:var(--paper);text-decoration:u
     <div class="sec-head">
       <div>
         <p class="kicker">Что получите</p>
-        <h2>Не отчёт «для галочки», а&nbsp;то, что можно внедрить завтра</h2>
+        <h2>К каждой находке&nbsp;— запись звонка и готовая фраза для менеджера</h2>
       </div>
-      <p class="lead">Каждая находка&nbsp;— с доказательством и готовым исправлением. Спорить с записью звонка сложно.</p>
+      <p class="lead">Спорить с записью звонка сложно. А фразу менеджер может сказать уже завтра.</p>
     </div>
 
     <article class="decree reveal" aria-label="Предписание: что получает собственник">
@@ -616,10 +620,10 @@ footer .back{font-size:16px;font-weight:600;color:var(--paper);text-decoration:u
       <ol class="d-list">
         <li><div><b>Записи и расшифровки</b><span>Звонки, переписки, скриншоты. Ваша фирма глазами клиента.</span></div></li>
         <li><div><b>Карта утечек</b><span>Где по пути от заявки до оплаты теряется клиент и почему.</span></div></li>
-        <li><div><b>Живые фразы и скрипты</b><span>Под ваш продукт и ваших клиентов, а не из книжки про продажи.</span></div></li>
+        <li><div><b>Живые фразы для менеджеров</b><span>Под ваш товар и ваших клиентов.</span></div></li>
         <li><div><b>Короткий регламент</b><span>Для менеджеров. Такой, который реально прочитают.</span></div></li>
         <li><div><b>Замер «было / стало»</b><span>Повторная проверка через 2–4 недели. Видно, что сработало.</span></div></li>
-        <li><div><b>Честный совет</b><span>Если дело не в людях, а в сайте, рекламе или CRM&nbsp;— скажем прямо и подскажем, к кому идти. Лишнего не продаём.</span></div></li>
+        <li><div><b>Если дело не в людях</b><span>Бывает, что клиентов теряет сайт, реклама или CRM. Тогда скажем прямо и подскажем, к кому идти. Лишнего не продаём.</span></div></li>
       </ol>
       <div class="d-sign"><span>Ревизор</span><i data-c="name">Имя Фамилия</i></div>
       <svg class="seal" viewBox="0 0 120 140" aria-hidden="true">
@@ -657,7 +661,7 @@ footer .back{font-size:16px;font-weight:600;color:var(--paper);text-decoration:u
         <div class="cameo" aria-hidden="true"><svg viewBox="0 0 64 48"><path d="M6 42C6 20 18 8 32 8C46 8 58 20 58 42Z"/><path d="M16 42C16 28 23 20 32 20C41 20 48 28 48 42"/><path d="M32 8V20M14 18 22 25M50 18 42 25"/><path d="M2 42H62"/><path d="M26 42V36H38V42"/></svg></div>
         <p class="actor-role">В тылу · суфлёрская будка</p>
         <h3>Аналитик</h3>
-        <p class="bio">Технарь. Записи, расшифровки, отчёты, регламенты. Автоматизирует рутину через ИИ&nbsp;— чтобы находки не потерялись в чате, а превратились в понятный документ.</p>
+        <p class="bio">Технарь. Записи, расшифровки, отчёты, короткие регламенты. Следит, чтобы находки не терялись в переписке, а складывались в понятный документ.</p>
       </article>
     </div>
   </div>
@@ -690,28 +694,28 @@ footer .back{font-size:16px;font-weight:600;color:var(--paper);text-decoration:u
 
       <section class="find">
         <span class="no">Находка № 1 · Сайт</span>
-        <h3>Лендинг не открывается с VPN</h3>
-        <p>С включённым VPN страница не грузится. Многие сидят с ним постоянно. Человек видит пустой экран и уходит&nbsp;— и в аналитике его нет вообще, будто и не приходил.</p>
+        <h3>Сайт не открывается с VPN</h3>
+        <p>С включённым VPN страница не грузится. Многие сидят с ним постоянно. Человек видит пустой экран и уходит. В статистике сайта его нет вообще, будто и не приходил.</p>
         <div class="fix"><b>Что делать:</b> проверить хостинг и защиту от ботов, открыть доступ. Раз в неделю заходить на сайт с VPN.</div>
       </section>
 
       <section class="find">
         <span class="no">Находка № 2 · Почта</span>
         <h3>Обещанный PDF так и не пришёл</h3>
-        <p>Оставили почту ради бесплатного материала. Его не выдали ни сразу, ни через день. Первое обещание школы&nbsp;— и уже не выполнено. С таким началом курс за большие деньги не покупают.</p>
+        <p>Оставили почту ради бесплатного материала. Его не выдали ни сразу, ни через день. Школа не выполнила первое же обещание. С таким началом курс за большие деньги не покупают.</p>
         <div class="fix"><b>Что делать:</b> автовыдача сразу после заявки, письмо со ссылкой и проверка цепочки раз в неделю.</div>
       </section>
 
       <section class="find">
         <span class="no">Находка № 3 · Звонок</span>
-        <h3>С первой фразы&nbsp;— дорогой курс</h3>
+        <h3>С первой фразы предлагают дорогой курс</h3>
         <p>Человек пришёл за бесплатным PDF. Менеджер с порога предлагает флагманский курс. Ни одного вопроса: кто он, зачем пришёл, что ему нужно.</p>
         <div class="fix"><b>Как сказать иначе:</b>
-          <span class="line"><span class="who">Менеджер</span> <span class="rem">(спокойно)</span>. Здравствуйте! Вы брали у нас материал&nbsp;— получилось открыть? Подскажите, вы сейчас для себя смотрите или под конкретную задачу?</span>
+          <span class="line"><span class="who">Менеджер</span> <span class="rem">(спокойно)</span>. Здравствуйте! Вы брали у нас материал, получилось открыть? Подскажите, вы сейчас для себя смотрите или под конкретную задачу?</span>
         </div>
       </section>
 
-      <p class="act-foot">Пример обезличен. Цифр конверсии тут нет: их даёт только замер «было / стало».</p>
+      <p class="act-foot">Пример обезличен. Цифр «сколько стало продаж» тут нет: их даёт только повторный замер.</p>
     </article>
   </div>
 </section>
@@ -733,7 +737,7 @@ footer .back{font-size:16px;font-weight:600;color:var(--paper);text-decoration:u
           <div class="t-body">
             <p class="t-lbl">Шаг первый</p>
             <h3>Бесплатный разбор</h3>
-            <p class="t-txt">Проходим воронку инкогнито и показываем три главные утечки. С записями. Без договора и предоплаты.</p>
+            <p class="t-txt">Проходим путь клиента инкогнито и показываем три главные утечки. С записями. Без договора и предоплаты.</p>
             <p class="t-price">3 находки&nbsp;— бесплатно</p>
           </div>
         </div>
@@ -744,7 +748,7 @@ footer .back{font-size:16px;font-weight:600;color:var(--paper);text-decoration:u
           <div class="t-body">
             <p class="t-lbl">Шаг второй</p>
             <h3>Полный разбор</h3>
-            <p class="t-txt">Вся воронка, все каналы. Фразы, скрипты, короткий регламент. Повторный замер через 2–4 недели.</p>
+            <p class="t-txt">Весь путь клиента, все каналы. Готовые фразы, короткий регламент. Повторный замер через 2–4 недели.</p>
             <p class="t-price">По договору</p>
           </div>
         </div>
@@ -763,7 +767,7 @@ footer .back{font-size:16px;font-weight:600;color:var(--paper);text-decoration:u
     </ul>
     <div class="beta">
       <span class="lampdot" aria-hidden="true"></span>
-      <p><b>Мы только открылись.</b> Первые проверки берём на особых условиях: нам нужны кейсы, вам нужны клиенты. Честный обмен.</p>
+      <p><b>Мы только открылись.</b> Первые проверки берём на особых условиях: нам нужны кейсы, вам нужны клиенты.</p>
     </div>
   </div>
 </section>
@@ -779,12 +783,16 @@ footer .back{font-size:16px;font-weight:600;color:var(--paper);text-decoration:u
     </div>
     <div class="faq">
       <details>
+        <summary>Что нужно от нас?</summary>
+        <p>15 минут на созвон: чем занимается фирма, куда приходят заявки, сколько менеджеров. Доступы, пароли и встречи с отделом не нужны. Менеджерам ничего не говорите.</p>
+      </details>
+      <details>
         <summary>Менеджеры узнают, что их проверяют?</summary>
-        <p>Нет. О проверке знает только собственник. Если предупредить отдел, он неделю будет работать идеально&nbsp;— и вы не увидите ничего полезного.</p>
+        <p>Нет. О проверке знает только собственник. Если предупредить отдел, он неделю будет работать идеально, и вы не увидите ничего полезного.</p>
       </details>
       <details>
         <summary>Зачем вам делать три находки бесплатно?</summary>
-        <p>Это лучшая презентация, которую мы можем сделать. Понравится&nbsp;— продолжим по договору. Не понравится&nbsp;— у вас останутся три бесплатных исправления.</p>
+        <p>Так вы сами увидите, стоит ли с нами работать. Понравится&nbsp;— продолжим по договору. Не понравится&nbsp;— у вас останутся три бесплатных исправления.</p>
       </details>
       <details>
         <summary>Нам подходит?</summary>
@@ -796,7 +804,7 @@ footer .back{font-size:16px;font-weight:600;color:var(--paper);text-decoration:u
       </details>
       <details>
         <summary>Куда пойдут записи звонков и переписок?</summary>
-        <p>Только вам. Мы не публикуем их и не показываем другим. В кейсы попадает только обезличенная суть&nbsp;— как в примере выше.</p>
+        <p>Проверку заказывает собственник, и записи получает только он. Мы их не публикуем и не показываем другим. В примеры попадает только суть без названий, как в примере выше.</p>
       </details>
       <details>
         <summary>Что с конфиденциальностью?</summary>
@@ -829,6 +837,7 @@ footer .back{font-size:16px;font-weight:600;color:var(--paper);text-decoration:u
     <div class="btns">
       <a class="btn btn-wax" data-l="phone" href="tel:+70000000000">Позвонить ревизору</a>
     </div>
+    <p class="maxnote" data-l2="max">Можно просто написать в MAX, ответим в течение дня.</p>
     <div class="ways">
       <a class="way" data-l="phone" href="tel:+70000000000"><small>Телефон</small><span data-c="phone">+7 (000) 000-00-00</span></a>
       <a class="way" data-l="max" href="#" target="_blank" rel="noopener"><small>MAX</small><span>Написать</span></a>
@@ -892,6 +901,7 @@ var REVIZOR = {
     if (x === 'нет') { el.hidden = true; return; }
     if (x) el.setAttribute('href', href[k](x));
   });
+  if (v('max') === 'нет') [].forEach.call(document.querySelectorAll('[data-l2=max]'), function(el){ el.hidden = true; });
   var b = document.getElementById('tplb'), t = document.getElementById('tpl');
   if (b && t) b.addEventListener('click', function(){
     var txt = t.textContent;

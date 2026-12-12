@@ -41,6 +41,11 @@ ol.ck input:checked + .t{color:var(--mist);text-decoration:line-through;text-dec
 .reset{margin:22px 0 0;font:600 14px/1 system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mist);cursor:pointer}
 footer{margin:36px 0 0;padding:18px 0 40px;border-top:1px solid var(--line);color:var(--mist);font-size:14px}
 footer a{color:var(--mist)}
+.who{margin:0 0 12px;color:var(--mist);font-size:15px}
+.ask-h{margin:22px 0 8px;font:400 24px/1.2 Georgia,"Times New Roman",serif}
+.ask{margin:0}
+.ask dt{margin:12px 0 4px;font-weight:700;color:var(--lamp)}
+.ask dd{margin:0;padding:10px 12px;border-radius:10px;background:var(--night-3);font-style:italic;color:#e3e7ee}
 </style>
 </head>
 <body>
@@ -60,29 +65,38 @@ footer a{color:var(--mist)}
 
   <section id="revizor">
     <h2>Часть 1. Ревизор</h2>
+    <p class="who">Техник — тот, кто прислал тебе эту ссылку.</p>
+    <p class="warn" style="margin-top:0"><b>Важно.</b> Пока на сайте вместо имени и телефона стоят заглушки «Имя Фамилия» и «+7 (000) 000-00-00», ссылку директорам не давай. Техник скажет, когда можно.</p>
     <p class="goal">Цель первой недели: три разговора с директорами и одно «да» с датой.</p>
     <ol class="ck">
       <li><label><input type="checkbox" data-k="r1"><span class="t">Открой сайт с телефона и прочитай один раз целиком. Что режет глаз — надиктуй Технику голосовым.</span></label></li>
-      <li><label><input type="checkbox" data-k="r2"><span class="t">Поставь на телефон MAX, если его нет. Магазин приложений → найти «MAX» → установить → войти по своему номеру.</span></label></li>
-      <li><label><input type="checkbox" data-k="r3"><span class="t">Сохрани ссылку на сайт в «Избранное» в MAX или Telegram, чтобы не искать.</span></label></li>
-      <li><label><input type="checkbox" data-k="r4"><span class="t">Утром и вечером проверяй пропущенные звонки, MAX и Telegram: это заявки с сайта. Отвечай в течение часа. Скорость ответа — первое, что мы проверяем у других.</span></label></li>
-      <li><label><input type="checkbox" data-k="r5"><span class="t">Выпиши 10 знакомых фирм: у них есть продавцы, есть заявки, и до хозяина ты дойдёшь сам.</span></label></li>
-      <li><label><input type="checkbox" data-k="r6"><span class="t">Позвони первым трём хозяевам. Примерно так:<span class="say">«Я теперь проверяю отделы продаж инкогнито, как ревизор у Гоголя. Сделаю вам бесплатно три находки, где вы теряете клиентов. Скину ссылку, глянете».</span></span></label></li>
-      <li><label><input type="checkbox" data-k="r7"><span class="t">Сразу после звонка отправь ссылку на сайт в MAX или Telegram. Под ссылкой появится картинка «К вам едет Ре:Визор», так и должно быть.</span></label></li>
-      <li><label><input type="checkbox" data-k="r8"><span class="t">Согласился — договорись о двух днях: когда начинаешь и когда показываешь три находки. Запиши.</span></label></li>
-      <li><label><input type="checkbox" data-k="r9"><span class="t">Пройди путь клиента этой фирмы: заявка на сайте, звонок, сообщение, письмо. После каждого шага — голосовое Технику: что обещали, что дали, сколько ждал. Скриншоты переписки туда же.</span></label></li>
-      <li><label><input type="checkbox" data-k="r10"><span class="t">Через 2–3 дня Техник пришлёт три находки. Покажи их хозяину лично или по созвону и назови цену полного разбора.</span></label></li>
+      <li><label><input type="checkbox" data-k="r2"><span class="t">Ответь на опрос: ссылку пришлёт Техник. Тыкаешь галочки, внизу кнопка «Отправить в WhatsApp». Минуты три.</span></label></li>
+      <li><label><input type="checkbox" data-k="r3"><span class="t">Поставь на телефон MAX, если его нет. Магазин приложений → найти «MAX» → установить → войти по своему номеру.</span></label></li>
+      <li><label><input type="checkbox" data-k="r4"><span class="t">Возьми ссылку на свой профиль в MAX и пришли Технику. Открой MAX → «Профиль» или «Настройки» → «Пригласить друзей» или «Поделиться профилем» → «Скопировать ссылку». Ссылка начинается с max.ru/u/. Не нашёл кнопку — пришли Технику скриншот экрана профиля.</span></label></li>
+      <li><label><input type="checkbox" data-k="r5"><span class="t">Сохрани ссылку на сайт в «Избранное» в MAX или Telegram, чтобы не искать.</span></label></li>
+      <li><label><input type="checkbox" data-k="r6"><span class="t">Утром и вечером проверяй пропущенные звонки, MAX и Telegram: это заявки с сайта. Отвечай в течение часа. Скорость ответа — первое, что мы проверяем у других.</span></label></li>
+      <li><label><input type="checkbox" data-k="r7"><span class="t">Выпиши 10 знакомых фирм: у них есть продавцы, есть заявки, и до хозяина ты дойдёшь сам.</span></label></li>
+      <li><label><input type="checkbox" data-k="r8"><span class="t">Позвони первым трём хозяевам. Примерно так:<span class="say">«Я теперь проверяю отделы продаж инкогнито, как ревизор у Гоголя. Сделаю вам бесплатно три находки, где вы теряете клиентов. Скину ссылку, глянете».</span></span></label></li>
+      <li><label><input type="checkbox" data-k="r9"><span class="t">Сразу после звонка отправь ссылку на сайт в MAX или Telegram. Под ссылкой появится картинка «К вам едет Ре:Визор», так и должно быть.</span></label></li>
+      <li><label><input type="checkbox" data-k="r10"><span class="t">Согласился — договорись о двух днях: когда начинаешь и когда показываешь три находки. Запиши.</span></label></li>
+      <li><label><input type="checkbox" data-k="r11"><span class="t">Пройди путь клиента этой фирмы: заявка на сайте, звонок, сообщение, письмо. После каждого шага — голосовое Технику: что обещали, что дали, сколько ждал. Скриншоты переписки туда же.</span></label></li>
+      <li><label><input type="checkbox" data-k="r12"><span class="t">Через 2–3 дня Техник пришлёт три находки. Покажи их хозяину лично или по созвону и назови цену полного разбора.</span></label></li>
     </ol>
+    <h3 class="ask-h">Если спросят</h3>
+    <dl class="ask">
+      <dt>«Сколько стоит?»</dt><dd>«Три находки — бесплатно, без договора и предоплаты. Цену полного разбора назову после них, когда увижу объём: сколько у вас каналов и менеджеров».</dd>
+      <dt>«А вы кто юридически?»</dt><dd>«Работаю официально, я [самозанятый или ИП — Техник впишет после опроса]. Бесплатная часть без договора. Платную делаем по договору, с чеком».</dd>
+    </dl>
     <p class="warn"><b>Чего не обещать:</b> сайт, CRM, рекламу, «внедрим ИИ». Мы про людей и разговоры. Если дело в сайте, так и говорим и советуем, к кому идти.</p>
   </section>
 
   <section id="tehnik">
     <h2>Часть 2. Техник</h2>
     <ol class="ck">
-      <li><label><input type="checkbox" data-k="t01"><span class="t">Отправить Ревизору ссылку на опрос (ссылка — в рабочем чате). Он отвечает тыком, ответы приходят в WhatsApp.</span></label></li>
-      <li><label><input type="checkbox" data-k="t02"><span class="t">Ответы Ревизора переслать в рабочий чат: по ним выбираем адрес, цену, кнопки связи.</span></label></li>
-      <li><label><input type="checkbox" data-k="t1"><span class="t">Купить домен <b>revizorprodazh.ru</b> (или тот, что выбрал Ревизор в опросе) на reg.ru <b>до 31 декабря</b>: по акции 169&nbsp;₽ за первый год. Хостинг, конструктор и почту не брать.</span></label></li>
-      <li><label><input type="checkbox" data-k="t2"><span class="t">В reg.ru открыть домен → «DNS-серверы и управление зоной». Записи по умолчанию удалить. Добавить пять:
+      <li><label><input type="checkbox" data-k="t1"><span class="t">Отправить Ревизору ссылку на опрос (ссылка — в рабочем чате). Он отвечает тыком, ответы приходят в WhatsApp.</span></label></li>
+      <li><label><input type="checkbox" data-k="t2"><span class="t">Ответы Ревизора переслать в рабочий чат: по ним выбираем адрес, цену, кнопки связи.</span></label></li>
+      <li><label><input type="checkbox" data-k="t3"><span class="t">Купить домен revizorprodazh.ru (или тот, что выбрал Ревизор в опросе) на reg.ru до 31 декабря: по акции 169 ₽ за первый год. Хостинг, конструктор и почту не брать.</span></label></li>
+      <li><label><input type="checkbox" data-k="t4"><span class="t">В reg.ru открыть домен → «DNS-серверы и управление зоной». Записи по умолчанию удалить. Добавить пять:
         <span class="dns">
           <span><code>A</code> <code>@</code> <code>185.199.108.153</code> <button class="cp" type="button" data-cp="185.199.108.153">копировать</button></span>
           <span><code>A</code> <code>@</code> <code>185.199.109.153</code> <button class="cp" type="button" data-cp="185.199.109.153">копировать</button></span>
@@ -90,10 +104,10 @@ footer a{color:var(--mist)}
           <span><code>A</code> <code>@</code> <code>185.199.111.153</code> <button class="cp" type="button" data-cp="185.199.111.153">копировать</button></span>
           <span><code>CNAME</code> <code>www</code> <code>uvedomlenie.github.io</code> <button class="cp" type="button" data-cp="uvedomlenie.github.io">копировать</button></span>
         </span></span></label></li>
-      <li><label><input type="checkbox" data-k="t3"><span class="t">Написать в рабочий чат: «домен куплен, записи внесены». Дальше ИИ-помощник: отдельное хранилище под сайт, привязка домена, замок https, проверка.</span></label></li>
-      <li><label><input type="checkbox" data-k="t4"><span class="t">Взять у Ревизора контакты и передать в рабочий чат: имя для сайта, телефон, ссылку на профиль MAX (в MAX «Пригласить друзей» или «Поделиться профилем», ссылка вида max.ru/u/…), ник Telegram, почту, самозанятый или ИП и ИНН. ИИ-помощник впишет их в один блок в начале файла сайта.</span></label></li>
-      <li><label><input type="checkbox" data-k="t5"><span class="t">Проверить с телефона без VPN и с VPN. Нажать «Позвонить ревизору», MAX и Telegram. Скинуть ссылку себе и посмотреть превью.</span></label></li>
-      <li><label><input type="checkbox" data-k="t6"><span class="t"><b>Последний шаг при переезде на домен:</b> убрать с сайта ссылку «для своих». В файле она помечена комментарием «УБРАТЬ при переезде на боевой домен».</span></label></li>
+      <li><label><input type="checkbox" data-k="t5"><span class="t">Написать в рабочий чат: «домен куплен, записи внесены». Дальше ИИ-помощник: отдельное хранилище под сайт, привязка домена, замок https, проверка.</span></label></li>
+      <li><label><input type="checkbox" data-k="t6"><span class="t">Взять у Ревизора контакты и передать в рабочий чат: имя для сайта, телефон, ссылку на профиль MAX, ник Telegram, почту, самозанятый или ИП и ИНН. ИИ-помощник впишет их в один блок в начале файла сайта.</span></label></li>
+      <li><label><input type="checkbox" data-k="t7"><span class="t">Проверить с телефона без VPN и с VPN. Нажать «Позвонить ревизору», MAX и Telegram. Скинуть ссылку себе и посмотреть превью. Только после этого сказать Ревизору: «можно давать ссылку директорам».</span></label></li>
+      <li><label><input type="checkbox" data-k="t8"><span class="t"><b>Последний шаг при переезде на домен:</b> убрать с сайта ссылку «для своих». В файле она помечена комментарием «УБРАТЬ при переезде на боевой домен».</span></label></li>
     </ol>
   </section>
 
@@ -106,7 +120,7 @@ footer a{color:var(--mist)}
 
 <script>
 (function(){
-  var KEY = 'revizor-zapusk-v1', st = {};
+  var KEY = 'revizor-zapusk-v2', st = {};
   try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
   var boxes = [].slice.call(document.querySelectorAll('input[data-k]'));
   boxes.forEach(function(b){
