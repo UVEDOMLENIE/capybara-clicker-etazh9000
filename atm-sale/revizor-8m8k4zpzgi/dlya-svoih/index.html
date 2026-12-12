@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ре:Визор — для своих: запуск</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d1628">
+<style>
+:root{--night:#0d1628;--night-2:#131f36;--night-3:#1c2a46;--paper:#eee5d1;--mist:#a3aec2;--wax:#8f1d2c;--wax-lit:#d8676f;--gold:#c6a15b;--lamp:#ffe8b8;--line:rgba(238,229,209,.14)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--paper);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header{padding:28px 0 8px;border-bottom:1px solid var(--line)}
+.logo{font:400 30px/1 Georgia,"Times New Roman",serif;letter-spacing:.01em}
+.logo b{color:var(--wax-lit);font-weight:400}
+.sub{margin:8px 0 0;color:var(--mist);font-size:15px}
+.note{margin:18px 0 0;padding:12px 14px;border-left:3px solid var(--gold);background:var(--night-2);color:#d9dee7;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;padding:12px 0;background:var(--night)}
+.tabs a{flex:1;text-align:center;padding:12px 8px;min-height:48px;border:1px solid var(--line);border-radius:12px;color:var(--paper);text-decoration:none;font-weight:600;background:var(--night-2)}
+.tabs a:active{transform:translateY(1px)}
+h2{font:400 32px/1.15 Georgia,"Times New Roman",serif;margin:26px 0 6px}
+.goal{margin:0 0 14px;color:var(--lamp);font-weight:600}
+ol.ck{list-style:none;margin:0;padding:0;counter-reset:n}
+ol.ck li{counter-increment:n;border-bottom:1px solid var(--line)}
+ol.ck label{display:flex;gap:14px;align-items:flex-start;padding:14px 2px;cursor:pointer}
+ol.ck input{appearance:none;-webkit-appearance:none;flex:none;width:28px;height:28px;margin:1px 0 0;border:2px solid var(--gold);border-radius:8px;background:transparent;display:grid;place-items:center;cursor:pointer}
+ol.ck input::after{content:"";width:12px;height:7px;border:3px solid var(--night);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-2px);opacity:0}
+ol.ck input:checked{background:var(--gold)}
+ol.ck input:checked::after{opacity:1}
+ol.ck .t{flex:1}
+ol.ck .t::before{content:counter(n) ". ";color:var(--mist)}
+ol.ck input:checked + .t{color:var(--mist);text-decoration:line-through;text-decoration-color:rgba(163,174,194,.6)}
+.say{display:block;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--night-3);font-style:italic;color:#e3e7ee}
+.warn{margin:16px 0 0;padding:12px 14px;border-radius:12px;border:1px solid rgba(216,103,111,.5);background:rgba(143,29,44,.18);font-size:15px}
+.dns{display:grid;gap:6px;margin:10px 0 2px}
+.dns>span{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.dns code{font:14px/1.3 ui-monospace,Consolas,monospace;background:var(--night-3);padding:6px 8px;border-radius:8px;color:var(--lamp);overflow-wrap:anywhere}
+.cp{font:600 13px/1 system-ui,sans-serif;padding:8px 10px;min-height:34px;border-radius:8px;border:1px solid var(--gold);background:transparent;color:var(--lamp);cursor:pointer}
+.reset{margin:22px 0 0;font:600 14px/1 system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mist);cursor:pointer}
+footer{margin:36px 0 0;padding:18px 0 40px;border-top:1px solid var(--line);color:var(--mist);font-size:14px}
+footer a{color:var(--mist)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo">Ре<b>:</b>Визор · для своих</div>
+    <p class="sub">Чеклист запуска. Галочки запоминаются на этом телефоне.</p>
+    <p class="note">Это рабочая страница команды. Если вы директор и попали сюда случайно, вам нужен <a href="../" style="color:var(--lamp)">сайт Ре:Визора</a>.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" aria-label="Части">
+    <a href="#revizor">Ревизор</a>
+    <a href="#tehnik">Техник</a>
+  </nav>
+
+  <section id="revizor">
+    <h2>Часть 1. Ревизор</h2>
+    <p class="goal">Цель первой недели: три разговора с директорами и одно «да» с датой.</p>
+    <ol class="ck">
+      <li><label><input type="checkbox" data-k="r1"><span class="t">Открой сайт с телефона и прочитай один раз целиком. Что режет глаз — надиктуй Технику голосовым.</span></label></li>
+      <li><label><input type="checkbox" data-k="r2"><span class="t">Поставь на телефон MAX, если его нет. Магазин приложений → найти «MAX» → установить → войти по своему номеру.</span></label></li>
+      <li><label><input type="checkbox" data-k="r3"><span class="t">Сохрани ссылку на сайт в «Избранное» в MAX или Telegram, чтобы не искать.</span></label></li>
+      <li><label><input type="checkbox" data-k="r4"><span class="t">Утром и вечером проверяй пропущенные звонки, MAX и Telegram: это заявки с сайта. Отвечай в течение часа. Скорость ответа — первое, что мы проверяем у других.</span></label></li>
+      <li><label><input type="checkbox" data-k="r5"><span class="t">Выпиши 10 знакомых фирм: у них есть продавцы, есть заявки, и до хозяина ты дойдёшь сам.</span></label></li>
+      <li><label><input type="checkbox" data-k="r6"><span class="t">Позвони первым трём хозяевам. Примерно так:<span class="say">«Я теперь проверяю отделы продаж инкогнито, как ревизор у Гоголя. Сделаю вам бесплатно три находки, где вы теряете клиентов. Скину ссылку, глянете».</span></span></label></li>
+      <li><label><input type="checkbox" data-k="r7"><span class="t">Сразу после звонка отправь ссылку на сайт в MAX или Telegram. Под ссылкой появится картинка «К вам едет Ре:Визор», так и должно быть.</span></label></li>
+      <li><label><input type="checkbox" data-k="r8"><span class="t">Согласился — договорись о двух днях: когда начинаешь и когда показываешь три находки. Запиши.</span></label></li>
+      <li><label><input type="checkbox" data-k="r9"><span class="t">Пройди путь клиента этой фирмы: заявка на сайте, звонок, сообщение, письмо. После каждого шага — голосовое Технику: что обещали, что дали, сколько ждал. Скриншоты переписки туда же.</span></label></li>
+      <li><label><input type="checkbox" data-k="r10"><span class="t">Через 2–3 дня Техник пришлёт три находки. Покажи их хозяину лично или по созвону и назови цену полного разбора.</span></label></li>
+    </ol>
+    <p class="warn"><b>Чего не обещать:</b> сайт, CRM, рекламу, «внедрим ИИ». Мы про людей и разговоры. Если дело в сайте, так и говорим и советуем, к кому идти.</p>
+  </section>
+
+  <section id="tehnik">
+    <h2>Часть 2. Техник</h2>
+    <ol class="ck">
+      <li><label><input type="checkbox" data-k="t1"><span class="t">Купить домен <b>revizorprodazh.ru</b> на reg.ru <b>до 31 декабря</b>: по акции 169&nbsp;₽ за первый год. Хостинг, конструктор и почту не брать.</span></label></li>
+      <li><label><input type="checkbox" data-k="t2"><span class="t">В reg.ru открыть домен → «DNS-серверы и управление зоной». Записи по умолчанию удалить. Добавить пять:
+        <span class="dns">
+          <span><code>A</code> <code>@</code> <code>185.199.108.153</code> <button class="cp" type="button" data-cp="185.199.108.153">копировать</button></span>
+          <span><code>A</code> <code>@</code> <code>185.199.109.153</code> <button class="cp" type="button" data-cp="185.199.109.153">копировать</button></span>
+          <span><code>A</code> <code>@</code> <code>185.199.110.153</code> <button class="cp" type="button" data-cp="185.199.110.153">копировать</button></span>
+          <span><code>A</code> <code>@</code> <code>185.199.111.153</code> <button class="cp" type="button" data-cp="185.199.111.153">копировать</button></span>
+          <span><code>CNAME</code> <code>www</code> <code>uvedomlenie.github.io</code> <button class="cp" type="button" data-cp="uvedomlenie.github.io">копировать</button></span>
+        </span></span></label></li>
+      <li><label><input type="checkbox" data-k="t3"><span class="t">Написать в рабочий чат: «домен куплен, записи внесены». Дальше ИИ-помощник: отдельное хранилище под сайт, привязка домена, замок https, проверка.</span></label></li>
+      <li><label><input type="checkbox" data-k="t4"><span class="t">Взять у Ревизора контакты и передать в рабочий чат: имя для сайта, телефон, ссылку на профиль MAX (в MAX «Пригласить друзей» или «Поделиться профилем», ссылка вида max.ru/u/…), ник Telegram, почту, самозанятый или ИП и ИНН. ИИ-помощник впишет их в один блок в начале файла сайта.</span></label></li>
+      <li><label><input type="checkbox" data-k="t5"><span class="t">Проверить с телефона без VPN и с VPN. Нажать «Позвонить ревизору», MAX и Telegram. Скинуть ссылку себе и посмотреть превью.</span></label></li>
+      <li><label><input type="checkbox" data-k="t6"><span class="t"><b>Последний шаг при переезде на домен:</b> убрать с сайта ссылку «для своих». В файле она помечена комментарием «УБРАТЬ при переезде на боевой домен».</span></label></li>
+    </ol>
+  </section>
+
+  <button class="reset" type="button" id="reset">Снять все галочки</button>
+
+  <footer>
+    <a href="../">← на сайт Ре:Визора</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var KEY = 'revizor-zapusk-v1', st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
+  var boxes = [].slice.call(document.querySelectorAll('input[data-k]'));
+  boxes.forEach(function(b){
+    b.checked = !!st[b.dataset.k];
+    b.addEventListener('change', function(){
+      st[b.dataset.k] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){}
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    if (!confirm('Снять все галочки?')) return;
+    st = {}; boxes.forEach(function(b){ b.checked = false; });
+    try { localStorage.removeItem(KEY); } catch(e){}
+  });
+  [].forEach.call(document.querySelectorAll('.cp'), function(btn){
+    btn.addEventListener('click', function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      var txt = btn.getAttribute('data-cp');
+      var ok = function(){ btn.textContent = 'готово'; setTimeout(function(){ btn.textContent = 'копировать'; }, 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, function(){});
+    });
+  });
+})();
+</script>
+</body>
+</html>
