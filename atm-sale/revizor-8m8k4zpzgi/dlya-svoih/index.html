@@ -57,9 +57,21 @@ section[id]{scroll-margin-top:76px}
 .tips{margin:0;padding-left:20px;display:grid;gap:8px;color:#e3e7ee}
 .ask dt{margin:12px 0 4px;font-weight:700;color:var(--lamp)}
 .ask dd{margin:0;padding:10px 12px;border-radius:10px;background:var(--night-3);font-style:italic;color:#e3e7ee}
+.rvnav{display:flex;gap:4px;padding:6px;background:#c6a15b;overflow-x:auto;scrollbar-width:none}
+.rvnav::-webkit-scrollbar{display:none}
+.rvnav a{flex:1 0 auto;padding:9px 7px;border-radius:8px;color:#0d1628;font:700 13.5px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;text-decoration:none;white-space:nowrap}
+.rvnav a[aria-current="page"]{background:#0d1628;color:#ffe8b8}
+.rvnav a:not([aria-current]):hover{background:rgba(13,22,40,.14)}
 </style>
 </head>
 <body>
+<!-- УБРАТЬ при переезде на боевой домен: верхняя плашка «для своих» -->
+<nav class="rvnav" aria-label="Для своих">
+  <a href="../" rel="nofollow">Театральный</a>
+  <a href="../../revizor-rl2fywi9k0/" rel="nofollow">Спокойный</a>
+  <a href="../../revizor-opros-fdebvc1r9r/" rel="nofollow">Опрос</a>
+  <a href="./" rel="nofollow" aria-current="page">Для своих</a>
+</nav>
 <header>
   <div class="wrap">
     <div class="logo">Ре<b>:</b>Визор · для своих</div>
@@ -128,7 +140,7 @@ section[id]{scroll-margin-top:76px}
       <li><label><input type="checkbox" data-k="t5"><span class="t">Написать в рабочий чат: «домен куплен, записи внесены». На домен ставим тот вид сайта, что выбрал Ревизор в опросе. Дальше ИИ-помощник: отдельное хранилище под сайт, привязка домена, замок https, проверка.</span></label></li>
       <li><label><input type="checkbox" data-k="t6"><span class="t">Взять у Ревизора контакты и передать в рабочий чат: имя для сайта, телефон, ссылку на профиль MAX, ник Telegram, почту, самозанятый или ИП и ИНН. ИИ-помощник впишет их в один блок в начале файла сайта.</span></label></li>
       <li><label><input type="checkbox" data-k="t7"><span class="t">Проверить с телефона без VPN и с VPN. Нажать «Позвонить ревизору», MAX и Telegram. Скинуть ссылку себе и посмотреть превью. Только после этого сказать Ревизору: «можно давать ссылку директорам».</span></label></li>
-      <li><label><input type="checkbox" data-k="t8"><span class="t"><b>Последний шаг при переезде на домен:</b> убрать с сайта кнопку «для своих» (полоса над шапкой). В файле она помечена комментарием «УБРАТЬ при переезде на боевой домен».</span></label></li>
+      <li><label><input type="checkbox" data-k="t8"><span class="t"><b>Последний шаг при переезде на домен:</b> убрать с сайта верхнюю плашку «Театральный · Спокойный · Опрос · Для своих». В файле она помечена комментарием «УБРАТЬ при переезде на боевой домен».</span></label></li>
     </ol>
   </section>
 
