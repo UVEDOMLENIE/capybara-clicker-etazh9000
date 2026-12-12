@@ -43,6 +43,13 @@ footer{margin:36px 0 0;padding:18px 0 40px;border-top:1px solid var(--line);colo
 footer a{color:var(--mist)}
 .who{margin:0 0 12px;color:var(--mist);font-size:15px}
 .go{display:inline-block;margin-top:10px;padding:12px 20px;min-height:48px;border-radius:12px;background:var(--gold);color:var(--night);font-weight:700;text-decoration:none;font-style:normal}
+details.sp{margin:10px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--night-2)}
+details.sp summary{cursor:pointer;padding:14px;min-height:48px;font-weight:600;list-style:none}
+details.sp summary::-webkit-details-marker{display:none}
+details.sp summary::after{content:" \25BE";color:var(--gold)}
+details.sp[open] summary::after{content:" \25B4"}
+details.sp ul{margin:0;padding:0 14px 14px 30px;display:grid;gap:8px;font-size:15px}
+section[id]{scroll-margin-top:76px}
 .ask-h{margin:22px 0 8px;font:400 24px/1.2 Georgia,"Times New Roman",serif}
 .ask{margin:0}
 .tips{margin:0;padding-left:20px;display:grid;gap:8px;color:#e3e7ee}
@@ -63,6 +70,7 @@ footer a{color:var(--mist)}
   <nav class="tabs" aria-label="Части">
     <a href="#revizor">Ревизор</a>
     <a href="#tehnik">Техник</a>
+    <a href="#spravka">Справка</a>
   </nav>
 
   <section id="revizor">
@@ -104,7 +112,7 @@ footer a{color:var(--mist)}
     <ol class="ck">
       <li><label><input type="checkbox" data-k="t1"><span class="t">Ревизор проходит опрос по кнопке в Части 1. Ответы сами приходят в рабочий чат. Если сервер не ответил, страница предложит Ревизору WhatsApp.</span></label></li>
       <li><label><input type="checkbox" data-k="t2"><span class="t">Если ответы пришли в WhatsApp, переслать их в рабочий чат: по ним выбираем адрес, цену, кнопки связи.</span></label></li>
-      <li><label><input type="checkbox" data-k="t3"><span class="t">Купить домен revizorprodazh.ru (или тот, что выбрал Ревизор в опросе) на reg.ru до 31 декабря: по акции 169 ₽ за первый год. Хостинг, конструктор и почту не брать.</span></label></li>
+      <li><label><input type="checkbox" data-k="t3"><span class="t">Купить домен revizorprodazh.ru (или тот, что выбрал Ревизор в опросе) на reg.ru до 31 декабря: по акции 169 ₽ за первый год. Хостинг, конструктор и почту не брать. Другие адреса — в «Справке» ниже.</span></label></li>
       <li><label><input type="checkbox" data-k="t4"><span class="t">В reg.ru открыть домен → «DNS-серверы и управление зоной». Записи по умолчанию удалить. Добавить пять:
         <span class="dns">
           <span><code>A</code> <code>@</code> <code>185.199.108.153</code> <button class="cp" type="button" data-cp="185.199.108.153">копировать</button></span>
@@ -116,8 +124,44 @@ footer a{color:var(--mist)}
       <li><label><input type="checkbox" data-k="t5"><span class="t">Написать в рабочий чат: «домен куплен, записи внесены». Дальше ИИ-помощник: отдельное хранилище под сайт, привязка домена, замок https, проверка.</span></label></li>
       <li><label><input type="checkbox" data-k="t6"><span class="t">Взять у Ревизора контакты и передать в рабочий чат: имя для сайта, телефон, ссылку на профиль MAX, ник Telegram, почту, самозанятый или ИП и ИНН. ИИ-помощник впишет их в один блок в начале файла сайта.</span></label></li>
       <li><label><input type="checkbox" data-k="t7"><span class="t">Проверить с телефона без VPN и с VPN. Нажать «Позвонить ревизору», MAX и Telegram. Скинуть ссылку себе и посмотреть превью. Только после этого сказать Ревизору: «можно давать ссылку директорам».</span></label></li>
-      <li><label><input type="checkbox" data-k="t8"><span class="t"><b>Последний шаг при переезде на домен:</b> убрать с сайта ссылку «для своих». В файле она помечена комментарием «УБРАТЬ при переезде на боевой домен».</span></label></li>
+      <li><label><input type="checkbox" data-k="t8"><span class="t"><b>Последний шаг при переезде на домен:</b> убрать с сайта кнопку «для своих» (полоса над шапкой). В файле она помечена комментарием «УБРАТЬ при переезде на боевой домен».</span></label></li>
     </ol>
+  </section>
+
+  <section id="spravka">
+    <h2>Справка</h2>
+    <p class="who">Какой адрес брать, почему такие мессенджеры и что делают другие. Данные на 12 декабря 2026.</p>
+    <details class="sp">
+      <summary>Адрес сайта: какие есть</summary>
+      <ul>
+        <li><b>revizorprodazh.ru</b> («ревизор продаж»). Берём его: свободен и понятен без сайта. На reg.ru 169 ₽ за первый год, если купить до 31 декабря. Продление до 999 ₽ в год.</li>
+        <li>Запасные, тоже свободны: <b>edetrevizor.ru</b> («едет ревизор»), <b>kvamedetrevizor.ru</b> («к вам едет ревизор», длинно), <b>revizor-prodazh.ru</b> (дефис неудобно диктовать).</li>
+        <li>Заняты: revizor.ru, revizor.com (продаётся), re-vizor.ru, ревизор.рф, revizor.pro, revizor-pro.ru.</li>
+        <li>Похожие названия у других есть, но не про продажи: учёт энергии, заявки на техобслуживание, обучение контролёров. И телешоу: у «Пятницы» товарный знак «РЕВИЗОРРО-ШОУ» до 2036 года.</li>
+        <li>Запуску это не мешает. Перед тратами на рекламу название надо проверить в реестре товарных знаков.</li>
+        <li>Ники (проверено по ссылкам, без гарантии): в Telegram @revizor и похожие заняты, @revizor_sales свободен. В MAX свободны revizor и revizor_sales.</li>
+      </ul>
+    </details>
+    <details class="sp">
+      <summary>Мессенджеры: почему такие</summary>
+      <ul>
+        <li><b>Телефон</b> работает у всех.</li>
+        <li><b>MAX.</b> По Mediascope, на апрель 2026 у него 68 млн пользователей в день, больше, чем у Telegram. Минус: у части директоров постарше его нет.</li>
+        <li><b>Telegram</b> запасной: с февраля 2026 работает с перебоями. Если отвалится, кнопку спрячем.</li>
+        <li><b>WhatsApp</b> не ставим: с февраля 2026 в России он работает только через VPN.</li>
+        <li>Формы заявки на сайте нет, поэтому не нужна политика обработки персональных данных.</li>
+      </ul>
+    </details>
+    <details class="sp">
+      <summary>Кто делает похожее и почём</summary>
+      <ul>
+        <li>В России тайных покупателей и аудиторов продаж много, но бесплатно никто не начинает: везде «рассчитаем смету». Три бесплатные находки с записями есть только у нас.</li>
+        <li>Цены в России: тайный звонок 600–2 400 ₽, разбор отдела с интервью у фрилансера около 30 000 ₽, серия проверок под ключ 80 000–220 000 ₽, сопровождение от 35 000 ₽ в месяц.</li>
+        <li>Бесплатный первый шаг есть у трёх фирм в США: тайный обзвон или тестовая заявка, запись и отчёт.</li>
+        <li>Директору понятнее всего время ответа: «оставил заявку во вторник, перезвонили в четверг». С этого удобно начинать разговор.</li>
+        <li>Не говори «78% покупают у того, кто ответил первым»: у этой цифры нет источника.</li>
+      </ul>
+    </details>
   </section>
 
   <button class="reset" type="button" id="reset">Снять все галочки</button>
