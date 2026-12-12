@@ -237,7 +237,7 @@ pre{white-space:pre-wrap;word-break:break-word;margin:0 0 14px;padding:12px;bord
       .then(function(r){
         clearTimeout(tm);
         if (r.ok) { st.className = 'status ok'; st.textContent = 'Готово, ответы у Техника. Спасибо!'; go.textContent = 'Отправлено'; spare.hidden = true; }
-        else if (r.status === 429) fail('Слишком много отправок за час. Скопируй всё и отправь сам.');
+        else if (r.status === 429) fail('Слишком много отправок за сутки. Скопируй всё и отправь сам.');
         else if (r.status === 413) fail('Текст слишком длинный для отправки. Скопируй всё и отправь сам.');
         else fail('Сервер не принял ответы (код ' + r.status + ').');
       })
