@@ -49,7 +49,7 @@ pre{white-space:pre-wrap;word-break:break-word;margin:0 0 14px;padding:12px;bord
 <div class="wrap">
 <header>
   <div class="logo">Ре<b>:</b>Визор · опрос</div>
-  <p class="intro">Девять вопросов, отвечать тыком. Займёт минуты три. Внизу кнопка «Отправить»: ответы сразу придут Технику.</p>
+  <p class="intro">Девять вопросов тыком и два поля, где можно своими словами. Тыкать — минуты три, писать — сколько захочешь. Внизу кнопка «Отправить»: ответы сразу придут Технику.</p>
   <p class="intro">Сначала глянь сайт: <a href="../revizor-8m8k4zpzgi/" target="_blank" rel="noopener">открыть сайт Ре:Визора</a>.</p>
 </header>
 
@@ -151,11 +151,19 @@ pre{white-space:pre-wrap;word-break:break-word;margin:0 0 14px;padding:12px;bord
 </div>
 
 <div class="q">
-  <h2><span>10.</span> Что резануло глаз на сайте или что добавить?</h2>
-  <p class="hint">По желанию. Свой вариант адреса — тоже сюда.</p>
-  <textarea id="free" maxlength="300" placeholder="Пиши как есть"></textarea>
-  <p class="cnt"><span id="cnt">0</span> / 300</p>
+  <h2><span>10.</span> Что поправить на сайте?</h2>
+  <p class="hint">Что режет глаз, что убрать, что добавить. Свой вариант адреса — тоже сюда.</p>
+  <textarea id="f1" maxlength="4000" placeholder="Пиши как есть"></textarea>
+  <p class="cnt" id="c1"></p>
 </div>
+
+<div class="q">
+  <h2><span>11.</span> Как ты видишь этот бизнес и свою работу в нём?</h2>
+  <p class="hint">Как будешь заходить к директорам, что тебе в этом нравится, чего опасаешься, чего ждёшь от Техника.</p>
+  <textarea id="f2" maxlength="4000" placeholder="Пиши как есть" style="min-height:180px"></textarea>
+  <p class="cnt" id="c2"></p>
+</div>
+<p class="small">Можно надиктовать голосом — микрофон на клавиатуре телефона.</p>
 
 </form>
 
@@ -165,9 +173,9 @@ pre{white-space:pre-wrap;word-break:break-word;margin:0 0 14px;padding:12px;bord
   <button class="btn btn-wa" type="button" id="go">Отправить</button>
   <p class="status" id="st" role="status" aria-live="polite"></p>
   <div id="spare" hidden>
-    <p class="small" style="margin:0 0 10px">Не получилось отправить напрямую. Отправь через WhatsApp, выберешь Техника в списке, или скопируй текст и вставь в чат сам.</p>
-    <button class="btn btn-cp" type="button" id="wa">Отправить в WhatsApp</button>
-    <button class="btn btn-cp" type="button" id="cp">Скопировать текст</button>
+    <p class="small" style="margin:0 0 10px">Не получилось отправить напрямую. Нажми «Скопировать всё» и вставь Технику в чат. Или отправь галочки через WhatsApp, а тексты потом вставь отдельным сообщением.</p>
+    <button class="btn btn-cp" type="button" id="cp">Скопировать всё</button>
+    <button class="btn btn-cp" type="button" id="wa">Галочки в WhatsApp</button>
   </div>
   <p class="small">Ответы видит только Техник. На этой странице они не сохраняются.</p>
 </section>
@@ -176,23 +184,28 @@ pre{white-space:pre-wrap;word-break:break-word;margin:0 0 14px;padding:12px;bord
 <script>
 (function(){
   var f = document.getElementById('f'), out = document.getElementById('msg'),
-      free = document.getElementById('free'), cnt = document.getElementById('cnt');
-  function build(){
+      f1 = document.getElementById('f1'), f2 = document.getElementById('f2'),
+      c1 = document.getElementById('c1'), c2 = document.getElementById('c2');
+  function build(full){
     var lines = ['Опрос Ре:визора'];
     [].forEach.call(document.querySelectorAll('.q[data-q]'), function(q){
       var n = q.getAttribute('data-q'), t = q.getAttribute('data-t');
       var ch = [].filter.call(q.querySelectorAll('input'), function(i){ return i.checked; });
       if (!ch.length) { lines.push(n + ' — нет ответа (' + t.toLowerCase() + ')'); return; }
-      var code = ch.map(function(i){ return i.value; }).join('');
-      var lab = ch.map(function(i){ return i.getAttribute('data-l'); }).join(', ');
-      lines.push(n + code + ' — ' + t + ': ' + lab);
+      lines.push(n + ch.map(function(i){ return i.value; }).join('') + ' — ' + t + ': ' + ch.map(function(i){ return i.getAttribute('data-l'); }).join(', '));
     });
-    var x = free.value.trim().slice(0, 300);
-    if (x) lines.push('10 — ' + x);
+    var a = f1.value.trim(), b = f2.value.trim();
+    if (full) {
+      if (a) lines.push('', '10. Что поправить на сайте:', a);
+      if (b) lines.push('', '11. Как вижу бизнес и свою работу:', b);
+    } else if (a || b) {
+      lines.push('', 'Тексты 10–11 — отдельным сообщением (кнопка «Скопировать всё»).');
+    }
     return lines.join('\n');
   }
-  function upd(){ cnt.textContent = free.value.length; out.textContent = build(); }
-  f.addEventListener('change', upd); free.addEventListener('input', upd); upd();
+  function cnt(el, c){ var n = el.value.length; c.textContent = n > 3000 ? n + ' / 4000' : ''; }
+  function upd(){ cnt(f1, c1); cnt(f2, c2); out.textContent = build(true); }
+  f.addEventListener('change', upd); f1.addEventListener('input', upd); f2.addEventListener('input', upd); upd();
 
   var RECV = 'https://bigmac27.tail7df31b.ts.net:8443/taur/JsBpxQ28kHMeZtymIyO0Ucy-l4v1A5hJ';
   function data(){
@@ -205,8 +218,9 @@ pre{white-space:pre-wrap;word-break:break-word;margin:0 0 14px;padding:12px;bord
         label: ch.map(function(i){ return i.getAttribute('data-l'); }).join(', ')
       };
     });
-    a.q10 = free.value.trim().slice(0, 300);
-    a.text = build();
+    a.site = f1.value.trim();
+    a.biz = f2.value.trim();
+    a.text = build(false);
     a.v = 1;
     return a;
   }
@@ -223,18 +237,19 @@ pre{white-space:pre-wrap;word-break:break-word;margin:0 0 14px;padding:12px;bord
       .then(function(r){
         clearTimeout(tm);
         if (r.ok) { st.className = 'status ok'; st.textContent = 'Готово, ответы у Техника. Спасибо!'; go.textContent = 'Отправлено'; spare.hidden = true; }
-        else if (r.status === 429) fail('Слишком много отправок за час. Отправь через WhatsApp ниже.');
+        else if (r.status === 429) fail('Слишком много отправок за час. Скопируй всё и отправь сам.');
+        else if (r.status === 413) fail('Текст слишком длинный для отправки. Скопируй всё и отправь сам.');
         else fail('Сервер не принял ответы (код ' + r.status + ').');
       })
       .catch(function(){ clearTimeout(tm); fail('Сервер сейчас не отвечает.'); });
   });
   document.getElementById('wa').addEventListener('click', function(){
-    location.href = 'https://wa.me/?text=' + encodeURIComponent(build());
+    location.href = 'https://wa.me/?text=' + encodeURIComponent(build(false));
   });
   var cp = document.getElementById('cp');
   cp.addEventListener('click', function(){
-    var txt = build();
-    var ok = function(){ cp.textContent = 'Скопировано'; setTimeout(function(){ cp.textContent = 'Скопировать текст'; }, 2000); };
+    var txt = build(true);
+    var ok = function(){ cp.textContent = 'Скопировано'; setTimeout(function(){ cp.textContent = 'Скопировать всё'; }, 2000); };
     var fallback = function(){
       var a = document.createElement('textarea'); a.value = txt; a.setAttribute('readonly', '');
       a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a);
