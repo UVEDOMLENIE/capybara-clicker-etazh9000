@@ -1,4 +1,4 @@
-<!-- Адрес: https://uvedomlenie.github.io/capybara-clicker-etazh9000/atm-sale/revizor-opros-fdebvc1r9r/ (копибара, скрытая страница). Опросник Ре:визора для Ревизора, 12.12.2026. Исходник: people/atm/sales-funnel-audit/opros_taura/index.html. С лендинга не ссылаться: ссылку отправляет Командор. Ответы нигде не хранятся. -->
+<!-- Адрес: https://uvedomlenie.github.io/capybara-clicker-etazh9000/atm-sale/revizor-opros-fdebvc1r9r/ (копибара, скрытая страница). Опросник Ре:визора для Ревизора, 12.12.2026. Исходник: people/atm/sales-funnel-audit/opros_taura/index.html. С лендинга не ссылаться: ссылку отправляет Командор. Кнопка «Отправить» шлёт ответы на приёмник Покета через funnel (файл в sales-funnel-audit/taur_inbox/), запасной путь — WhatsApp и «Скопировать». -->
 <!doctype html>
 <html lang="ru">
 <head>
@@ -39,13 +39,17 @@ pre{white-space:pre-wrap;word-break:break-word;margin:0 0 14px;padding:12px;bord
 .btn-wa{border:0;background:var(--wax);color:#f7f1e4}
 .btn-cp{border:1px solid var(--gold);background:transparent;color:var(--lamp)}
 .small{margin:4px 0 0;color:var(--mist);font-size:14px}
+.status{margin:0 0 12px;font-weight:600;min-height:1.4em}
+.status.ok{color:#9fd59a}
+.status.err{color:var(--wax-lit)}
+.btn[disabled]{opacity:.6;cursor:default}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <div class="logo">Ре<b>:</b>Визор · опрос</div>
-  <p class="intro">Девять вопросов, отвечать тыком. Займёт минуты три. Внизу кнопка: ответы уйдут в WhatsApp, кому отправить — выберешь сам.</p>
+  <p class="intro">Девять вопросов, отвечать тыком. Займёт минуты три. Внизу кнопка «Отправить»: ответы сразу придут Технику.</p>
   <p class="intro">Сначала глянь сайт: <a href="../revizor-8m8k4zpzgi/" target="_blank" rel="noopener">открыть сайт Ре:Визора</a>.</p>
 </header>
 
@@ -158,9 +162,14 @@ pre{white-space:pre-wrap;word-break:break-word;margin:0 0 14px;padding:12px;bord
 <section class="send">
   <h2>Что уйдёт</h2>
   <pre id="msg"></pre>
-  <button class="btn btn-wa" type="button" id="wa">Отправить в WhatsApp</button>
-  <button class="btn btn-cp" type="button" id="cp">Скопировать текст</button>
-  <p class="small">Если WhatsApp не открылся — нажми «Скопировать» и вставь текст в чат сам. Ответы нигде не сохраняются: они есть только в твоём сообщении.</p>
+  <button class="btn btn-wa" type="button" id="go">Отправить</button>
+  <p class="status" id="st" role="status" aria-live="polite"></p>
+  <div id="spare" hidden>
+    <p class="small" style="margin:0 0 10px">Не получилось отправить напрямую. Отправь через WhatsApp, выберешь Техника в списке, или скопируй текст и вставь в чат сам.</p>
+    <button class="btn btn-cp" type="button" id="wa">Отправить в WhatsApp</button>
+    <button class="btn btn-cp" type="button" id="cp">Скопировать текст</button>
+  </div>
+  <p class="small">Ответы видит только Техник. На этой странице они не сохраняются.</p>
 </section>
 </div>
 
@@ -185,6 +194,40 @@ pre{white-space:pre-wrap;word-break:break-word;margin:0 0 14px;padding:12px;bord
   function upd(){ cnt.textContent = free.value.length; out.textContent = build(); }
   f.addEventListener('change', upd); free.addEventListener('input', upd); upd();
 
+  var RECV = 'https://bigmac27.tail7df31b.ts.net:8443/taur/JsBpxQ28kHMeZtymIyO0Ucy-l4v1A5hJ';
+  function data(){
+    var a = {};
+    [].forEach.call(document.querySelectorAll('.q[data-q]'), function(q){
+      var ch = [].filter.call(q.querySelectorAll('input'), function(i){ return i.checked; });
+      a['q' + q.getAttribute('data-q')] = {
+        t: q.getAttribute('data-t'),
+        code: ch.map(function(i){ return i.value; }).join(''),
+        label: ch.map(function(i){ return i.getAttribute('data-l'); }).join(', ')
+      };
+    });
+    a.q10 = free.value.trim().slice(0, 300);
+    a.text = build();
+    a.v = 1;
+    return a;
+  }
+  var go = document.getElementById('go'), st = document.getElementById('st'), spare = document.getElementById('spare');
+  function fail(msg){
+    st.className = 'status err'; st.textContent = msg;
+    spare.hidden = false; go.disabled = false; go.textContent = 'Попробовать ещё раз';
+  }
+  go.addEventListener('click', function(){
+    go.disabled = true; go.textContent = 'Отправляю…'; st.className = 'status'; st.textContent = '';
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var tm = setTimeout(function(){ if (ctl) ctl.abort(); }, 12000);
+    fetch(RECV, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data()), signal: ctl ? ctl.signal : undefined})
+      .then(function(r){
+        clearTimeout(tm);
+        if (r.ok) { st.className = 'status ok'; st.textContent = 'Готово, ответы у Техника. Спасибо!'; go.textContent = 'Отправлено'; spare.hidden = true; }
+        else if (r.status === 429) fail('Слишком много отправок за час. Отправь через WhatsApp ниже.');
+        else fail('Сервер не принял ответы (код ' + r.status + ').');
+      })
+      .catch(function(){ clearTimeout(tm); fail('Сервер сейчас не отвечает.'); });
+  });
   document.getElementById('wa').addEventListener('click', function(){
     location.href = 'https://wa.me/?text=' + encodeURIComponent(build());
   });
